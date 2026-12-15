@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gesprächsleitfäden</title>
+<meta name="claude:search" content="Eine Sammlung von Gesprächsleitfäden für Beratungsgespräche in der Schule, mit Phasen, Formulierungshilfen, Übungen und Arbeitsblättern. Man sucht und filtert Leitfäden, liest sie am Bildschirm, druckt sie mit Schreibfeldern aus und fügt im eingebauten Editor eigenes Material hinzu. Aufgebaut wie eine Kartei oder Materialbibliothek mit Druckansicht.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap">
+<style id="css">
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101318);--ink:light-dark(#16191f,#e8eaee);--muted:light-dark(#596170,#a2a9b6);
+--line:light-dark(#d8dce3,#2b313b);--soft:light-dark(#f3f5f8,#171b22);
+--brand:light-dark(#1d4f91,#8db3ea);--band:light-dark(#1d4f91,#132a4b);--onband:#ffffff;
+--say:light-dark(#e9f0fa,#18263a);--sayline:light-dark(#1d4f91,#6f9ee0);
+--acc:light-dark(#d9522a,#ff8b63);--acctint:light-dark(#fdeee8,#301b14);
+--ex:light-dark(#fff5d9,#2c2614);--exline:light-dark(#c99a1a,#d8b24a);
+--r:10px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.12;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.hidden{display:none!important}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:15px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--brand)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--bg)}
+.btn.warn{color:var(--acc);border-color:currentColor}
+.btn svg{width:18px;height:18px}
+
+/* Kopfband */
+.band{background:var(--band);color:var(--onband);padding:34px 0 30px}
+.band h1{font-size:clamp(34px,6vw,52px);letter-spacing:-.01em}
+.band p{margin:10px 0 0;max-width:62ch;opacity:.9}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.search{flex:1 1 280px;display:flex;align-items:center;gap:8px;background:#fff;color:#16191f;border-radius:999px;padding:0 16px;min-height:48px}
+.search input{border:0;outline:0;background:transparent;flex:1;font-size:17px;min-height:46px;color:#16191f}
+.search svg{width:20px;height:20px;flex:none;opacity:.6}
+.band .btn{border-color:rgba(255,255,255,.55);background:transparent;color:#fff}
+.band .btn.pri{background:#fff;color:#1d4f91;border-color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{min-height:36px;padding:4px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:15px}
+.chip[aria-pressed=true]{background:#fff;color:#1d4f91;border-color:#fff;font-weight:700}
+
+/* Bibliothek */
+.lib{padding:28px 0 40px}
+.count{color:var(--muted);font-size:15px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:10px;text-align:left;padding:20px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink);text-decoration:none;min-height:200px}
+.card:hover{border-color:var(--brand)}
+.card h2{font-size:22px}
+.card p{margin:0;color:var(--muted);font-size:15.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tag{font-size:13.5px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.tag.src{background:var(--say);color:var(--brand);font-weight:700}
+.tag.loc,.tag.ab{background:var(--ex)}
+.empty{padding:40px 20px;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:var(--r)}
+.foot{border-top:1px solid var(--line);color:var(--muted);font-size:14.5px;padding:20px 0 40px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.foot .acts{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Leitfaden-Ansicht */
+.tool{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tool .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:8px;padding-bottom:8px}
+.tool .sp{flex:1}
+.tool label{display:inline-flex;align-items:center;gap:6px;font-size:15px;min-height:44px;padding:0 6px}
+.tool input[type=checkbox]{width:20px;height:20px;accent-color:var(--brand)}
+.toc{display:flex;gap:6px;padding:8px 0 10px;white-space:nowrap}
+.toc button{flex:none;border:0;background:var(--soft);border-radius:999px;padding:6px 12px;font-size:14px;min-height:36px}
+@media(max-width:900px){.tool{position:static}}
+.doc{max-width:860px;margin:0 auto;padding:30px 20px 60px}
+.dochead{border-bottom:3px solid var(--brand);padding-bottom:18px;margin-bottom:10px}
+.dochead h1{font-size:clamp(30px,5vw,44px);color:var(--ink)}
+.dochead p{margin:10px 0 0;color:var(--muted);font-size:18px}
+.dochead .meta{margin-top:14px}
+.doc h2{font-size:26px;margin:38px 0 12px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;scroll-margin-top:130px}
+.doc h2 .time{font:700 14px/1 "Atkinson Hyperlegible",sans-serif;color:var(--brand);background:var(--say);padding:5px 10px;border-radius:999px}
+.doc h3{font-size:20px;margin:24px 0 8px}
+.doc p{margin:10px 0}
+.doc ul{margin:8px 0;padding-left:1.3em}
+.doc li{margin:4px 0}
+.doc li.sub{list-style:circle;margin-left:1.3em}
+.says{display:grid;gap:8px;margin:12px 0}
+.say{margin:0;background:var(--say);border-left:4px solid var(--sayline);padding:10px 14px;border-radius:0 var(--r) var(--r) 0;font-weight:700}
+.do{font-style:italic;color:var(--muted);margin:10px 0;padding-left:14px;border-left:2px dotted var(--line)}
+.box{margin:16px 0;padding:14px 18px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--soft)}
+.box>.bt{font-weight:700;margin:0 0 4px;display:block}
+.box>:last-child{margin-bottom:0}
+.box.achtung,.box.kinderschutz{background:var(--acctint);border-color:var(--acc)}
+.box.achtung>.bt,.box.kinderschutz>.bt{color:var(--acc)}
+.box.tipp,.box.info{background:var(--say);border-color:transparent}
+.box.tipp>.bt,.box.info>.bt{color:var(--brand)}
+.box.uebung{background:var(--ex);border-color:var(--exline)}
+.box.merke{background:var(--bg);border:2px solid var(--brand)}
+.box.merke>.bt{color:var(--brand)}
+.box.vertraulich{background:var(--bg);border:2px solid var(--ink)}
+.sheets{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:14px 0}
+.raster>.box{margin:0}
+.box.kasten{background:var(--bg);min-height:180px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:16px}
+th,td{text-align:left;vertical-align:top;border:1px solid var(--line);padding:8px 10px}
+th{background:var(--soft)}
+td:empty::after{content:"\00a0";display:block;min-height:2.2em}
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;vertical-align:-.05em;margin-right:6px}
+.dot.rot{background:#d62828}.dot.gelb{background:#e9b10a}.dot.gruen{background:#2a9d4b}
+.checks{list-style:none;padding:0!important}
+.checks li{display:flex;gap:10px;align-items:flex-start}
+.checks input,.checkrow input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--brand)}
+.checkrow{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0}
+.checkrow label{display:inline-flex;gap:6px;align-items:center}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px 20px;margin:14px 0}
+.field{display:flex;flex-direction:column;gap:2px;font-size:14.5px;color:var(--muted)}
+.field span.l{border-bottom:1.5px solid var(--ink);height:1.9em}
+.notes{margin:16px 0}
+.notes .nl{font-size:14.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.notes .lines{border:1.5px solid var(--line);border-radius:6px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(2.1em - 1px),var(--line) calc(2.1em - 1px),var(--line) 2.1em);background-origin:content-box;padding:0 10px}
+.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin:14px 0 4px;max-width:560px}
+.scale span{border:1.5px solid var(--ink);border-radius:6px;text-align:center;padding:6px 0;font-weight:700}
+.scalel{display:flex;justify-content:space-between;max-width:560px;font-size:14px;color:var(--muted);margin-bottom:12px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}
+.flow span{background:var(--brand);color:var(--bg);padding:6px 12px;border-radius:999px;font-weight:700;font-size:15px}
+.flow i{font-style:normal;color:var(--muted)}
+.pb{border:0;border-top:1px dashed var(--line);margin:34px 0}
+svg.ws{width:100%;height:auto;max-width:640px;display:block;margin:14px auto;color:var(--ink)}
+.only-say .doc :is(p,ul,table,.scroll,.do,.notes,.fields,.scale,.scalel,.checkrow,.flow,svg.ws,.pb,h3){display:none}
+.only-say .doc .box:not(:has(.says)){display:none}
+.only-say .doc .dochead p{display:block}
+
+/* Editor */
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;min-height:calc(100vh - 62px)}
+@media(max-width:900px){.ed{grid-template-columns:minmax(0,1fr)}}
+.ed textarea{width:100%;min-height:60vh;height:100%;border:0;border-right:1px solid var(--line);padding:20px;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);resize:vertical}
+.ed .pv{overflow:auto;max-height:calc(100vh - 62px)}
+.ed .pv .doc{padding-top:20px}
+details.help{border-bottom:1px solid var(--line)}
+details.help summary{cursor:pointer;padding:12px 20px;font-weight:700;min-height:44px}
+details.help .in{padding:0 20px 16px}
+details.help code{background:var(--soft);padding:1px 6px;border-radius:4px;font-size:14px;white-space:nowrap}
+.status{font-size:14px;color:var(--muted)}
+
+/* Dialog & Toast */
+.modal{position:fixed;inset:0;background:rgba(10,14,20,.55);display:grid;place-items:center;padding:16px;z-index:50}
+.modal>div{background:var(--bg);color:var(--ink);border-radius:14px;max-width:480px;width:100%;padding:22px}
+.modal h3{font-size:22px;margin-bottom:8px}
+.modal .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;z-index:60;max-width:calc(100% - 32px);font-size:15px}
+
+@media(max-width:600px){table{font-size:14px}.band{padding:24px 0 22px}.doc h2{font-size:23px}.tool .wrap{gap:6px;padding-left:12px;padding-right:12px}.tool .btn{min-height:40px;padding:6px 12px;font-size:14px}.tool label{font-size:14px;min-height:40px;padding:0 2px}.tool .sp{display:none}.doc{padding:20px 16px 50px}}
+.doc a{color:var(--brand)}.doc a.btn{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Druck */
+@page{size:A4;margin:16mm 15mm 16mm 17mm}
+@media print{
+ :root{color-scheme:light}
+ body{font-size:11pt;background:#fff;color:#000}
+ .band,.lib,.foot,.tool,.toast,.modal,details.help,.ed textarea,.noprint{display:none!important}
+ .ed{display:block}.ed .pv{max-height:none;overflow:visible}
+ .doc{max-width:none;padding:0}
+ .dochead h1{font-size:22pt}
+ .doc h2{font-size:15pt;margin:18pt 0 6pt;break-after:avoid}
+ .doc h3{break-after:avoid}
+ .box,.say,table tr,.notes,.fields,.scale,svg.ws,.checks li{break-inside:avoid}
+ .box,.say,.flow span,.tag,th,.dochead,.dot{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .pb{break-after:page;border:0;margin:0}
+ .no-notes .notes,.no-notes .fields{display:none}
+ a{color:inherit}
+}
+</style>
+</head>
+<body>
+<div id="shell">
+ <header class="band" id="vLibHead">
+  <div class="wrap">
+   <h1>Gesprächsleitfäden</h1>
+   <p>Werkzeugkasten für Beratungsgespräche in der Schule: Phasen, Formulierungen, Übungen und Arbeitsblätter. Zum Lesen am Bildschirm, zum Ausdrucken und zum Weiterbauen.</p>
+   <div class="bar">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Suchen, z. B. Skalierung, Wut, Kinderschutz" aria-label="Leitfäden durchsuchen"></label>
+    <button class="btn pri" id="bNew" type="button">+ Neues Material</button>
+    <label class="btn" for="fImport" tabindex="0" id="lImport">Datei importieren</label>
+    <input type="file" id="fImport" class="hidden" accept=".txt,.md,.json,.html,.htm,text/plain,application/json,text/html">
+   </div>
+   <div class="chips" id="chips" role="group" aria-label="Nach Thema filtern"></div>
+  </div>
+ </header>
+ <main class="lib" id="vLib">
+  <div class="wrap">
+   <p class="count" id="count"></p>
+   <div class="grid" id="grid"></div>
+  </div>
+ </main>
+ <footer class="foot" id="vFoot">
+  <div class="wrap">
+   <span id="srcInfo">Die Leitfäden sind eine Orientierung und ersetzen weder Fachberatung noch das Kinderschutzkonzept der Schule.</span>
+   <div class="acts">
+    <a class="btn pri hidden" id="webLink" href="#" target="_blank" rel="noopener">Vollversion öffnen (Drucken &amp; Download)</a>
+    <button class="btn" type="button" id="bExportApp">App mit allem Material herunterladen</button>
+   </div>
+  </div>
+ </footer>
+
+ <section id="vDoc" class="hidden">
+  <div class="tool noprint">
+   <div class="wrap">
+    <button class="btn" type="button" id="bBack">← Alle Leitfäden</button>
+    <span class="sp"></span>
+    <label><input type="checkbox" id="cSay"> Nur Sprechtexte</label>
+    <label><input type="checkbox" id="cNotes" checked> Schreibfelder drucken</label>
+    <button class="btn" type="button" id="bEdit">Bearbeiten</button>
+    <button class="btn" type="button" id="bTxt">Als Textdatei</button>
+    <button class="btn warn hidden" type="button" id="bDel">Löschen</button>
+    <button class="btn pri" type="button" id="bPrint">Drucken</button>
+   </div>
+   <div class="wrap scroll"><div class="toc" id="toc"></div></div>
+  </div>
+  <article class="doc" id="doc"></article>
+ </section>
+
+ <section id="vEd" class="hidden">
+  <div class="tool noprint">
+   <div class="wrap">
+    <button class="btn" type="button" id="bCancel">Abbrechen</button>
+    <span class="sp"></span>
+    <span class="status" id="edStatus"></span>
+    <label id="lTarget"><span>Speichern für</span>
+     <select id="sTarget" style="min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);padding:0 8px">
+      <option value="local">nur diesen Browser</option>
+      <option value="team">alle mit Zugang (Team)</option>
+     </select></label>
+    <button class="btn pri" type="button" id="bSave">Speichern</button>
+   </div>
+  </div>
+  <details class="help noprint">
+   <summary>Schreibhilfe: So wird aus Text ein Leitfaden</summary>
+   <div class="in">
+    <p>Schreiben wie auf Karteikarten: Ein Zeichen am Zeilenanfang sagt der App, was die Zeile ist. Oben stehen die Angaben zum Leitfaden, darunter <code>---</code> und dann der Inhalt. Rechts sieht man sofort das Ergebnis.</p>
+    <div class="scroll"><table>
+     <tr><th>Schreiben</th><th>Ergebnis</th></tr>
+     <tr><td><code>## 1. Ankommen | 5 Min.</code></td><td>Phase mit Zeitangabe</td></tr>
+     <tr><td><code>### Unterpunkt</code></td><td>Zwischenüberschrift</td></tr>
+     <tr><td><code>&gt; „Schön, dass du da bist.“</code></td><td>Sprechtext (was man sagen kann)</td></tr>
+     <tr><td><code>~ Warten, bis es ruhig ist.</code></td><td>Regieanweisung (was man tut)</td></tr>
+     <tr><td><code>- Punkt</code> und <code>&nbsp;&nbsp;- Unterpunkt</code></td><td>Aufzählung</td></tr>
+     <tr><td><code>[ ] Raum vorbereitet</code></td><td>Kästchen zum Abhaken; mehrere in einer Zeile werden zur Ankreuzreihe</td></tr>
+     <tr><td><code>| Statt | Besser |</code></td><td>Tabelle, erste Zeile ist der Kopf; <code>(rot)</code> <code>(gelb)</code> <code>(gruen)</code> setzen Ampelpunkte</td></tr>
+     <tr><td><code>:::achtung Titel</code> … <code>:::</code></td><td>Kasten; Arten: achtung, kinderschutz, tipp, info, uebung, merke, vertraulich, raster, kasten</td></tr>
+     <tr><td><code>___ Notizen Phase 1 (4)</code></td><td>Schreibfeld mit 4 Zeilen</td></tr>
+     <tr><td><code>[[Name]] [[Datum]]</code></td><td>Ausfüllzeilen</td></tr>
+     <tr><td><code>[skala 0-10 | gar nicht | sehr gut]</code></td><td>Skala zum Ankreuzen</td></tr>
+     <tr><td><code>=&gt; Situation → Gefühl → Verhalten</code></td><td>Ablaufkette</td></tr>
+     <tr><td><code>[seite]</code> · <code>[kurve]</code> · <code>[netzwerkkarte]</code></td><td>Seitenumbruch beim Druck · Spannungskurve · Netzwerkkarte</td></tr>
+     <tr><td><code>**fett**</code> · <code>*kursiv*</code></td><td><b>fett</b> · <i>kursiv</i></td></tr>
+    </table></div>
+   </div>
+  </details>
+  <div class="ed">
+   <textarea id="ta" spellcheck="true" aria-label="Text des Leitfadens"></textarea>
+   <div class="pv"><article class="doc" id="pv"></article></div>
+  </div>
+ </section>
+</div>
+<div id="layer"></div>
+
+<script type="text/x-leitfaden" data-id="verhalten-5">
+titel: Mit einem Fünftklässler am Verhalten arbeiten
+untertitel: Systemisch und wertschätzend. Ziel: Das Kind fühlt sich verstanden, erkennt eigene Handlungsmöglichkeiten und vereinbart einen kleinen, realistischen nächsten Schritt.
+zielgruppe: 5. Klasse
+dauer: ca. 30 Min.
+thema: Verhalten
+schlagworte: systemisch, Skalierung, zirkuläre Fragen, Vereinbarung, Wut
+---
+:::merke Grundhaltung
+Verstehen vor Bewerten · Verhalten statt Persönlichkeit betrachten · Ressourcen sichtbar machen · kleine Schritte vereinbaren
+:::
+
+## 1. Gespräch vorbereiten
+- ruhigen, ungestörten Ort wählen
+- ausreichend Zeit einplanen
+- keine Vorwürfe oder Verhöre
+- konkretes Verhalten ansprechen, keine Etiketten wie „frech“ oder „störend“
+
+## 2. Ankommen und Sicherheit schaffen
+> „Schön, dass du da bist. Wir wollen heute gemeinsam schauen, wie es dir geht und was dir helfen könnte. Du bist nicht hier, weil du schlecht bist.“
+
+### Mögliche Einstiegsfragen
+> „Wie war dein Tag bisher?“
+> „Was läuft in der Schule gerade gut?“
+> „Was macht dir im Moment eher Schwierigkeiten?“
+> „Wenn dein Tag heute ein Wetter wäre – welches wäre er?“
+
+## 3. Das Verhalten gemeinsam untersuchen
+Die Situation möglichst konkret und ohne Bewertung rekonstruieren:
+=> Situation → Gedanken → Gefühle → Verhalten → Folgen
+> „Erzähl mir bitte, wie du die Situation erlebt hast.“
+> „Was ist passiert, bevor du laut geworden bist?“
+> „Wer war dabei?“
+> „Was ging dir in diesem Moment durch den Kopf?“
+> „Wie hat sich dein Körper angefühlt?“
+> „Was hast du dann gemacht?“
+> „Was ist danach passiert?“
+
+## 4. Perspektiven und Beziehungen einbeziehen
+Das Verhalten nicht isoliert betrachten, sondern das Umfeld und verschiedene Sichtweisen einbeziehen.
+> „Was glaubst du, wie deine Lehrkraft die Situation erlebt hat?“
+> „Was würde ein Mitschüler sagen, der dich gut kennt?“
+> „Bei wem gelingt es dir besser, ruhig zu bleiben?“
+> „Wann ist es in der Klasse leichter?“
+> „Wer könnte dich unterstützen?“
+> „Was brauchst du von Erwachsenen, damit es besser klappt?“
+
+:::tipp Zirkuläre Frage
+> „Wenn ich deine Mitschülerin fragen würde, wann du besonders schnell wütend wirst – was würde sie sagen?“
+:::
+
+## 5. Ausnahmen und Stärken entdecken
+> „Gab es schon einmal eine ähnliche Situation, in der du anders reagiert hast? Was war da anders?“
+> „Wann schaffst du es, dich zu bremsen?“
+> „Was kannst du besonders gut?“
+> „Was würden deine Freunde an dir mögen?“
+> „Worauf bist du in letzter Zeit stolz?“
+> „Wer kennt eine Seite von dir, die andere manchmal nicht sehen?“
+
+## 6. Skalieren
+> „Auf einer Skala von 0 bis 10: Wie gut gelingt es dir gerade, dein Verhalten zu steuern?“
+[skala 0-10 | Es klappt gar nicht | Es klappt richtig gut]
+> „Warum bist du schon bei einer 4 und nicht bei einer 1?“
+> „Was müsste passieren, damit du einen Punkt höher kommst?“
+> „Woran würden andere merken, dass du einen Punkt weiter bist?“
+
+## 7. Ein Ziel formulieren
+Das Ziel soll positiv, konkret und erreichbar sein.
+| Ungünstig | Besser |
+| „Ich soll nicht mehr stören.“ | „Ich melde mich, bevor ich etwas sage.“ |
+> „Was möchtest du konkret anders machen?“
+> „Was wäre ein kleiner erster Schritt?“
+> „Was ist bis morgen oder bis zum Ende der Woche realistisch?“
+
+## 8. Handlungsmöglichkeiten sammeln
+Erst mehrere Ideen sammeln, dann das Kind auswählen lassen:
+- dreimal tief durchatmen
+- bis zehn zählen
+- kurz den Platz wechseln oder eine Pause machen
+- ein vereinbartes Zeichen mit der Lehrkraft nutzen
+- Gedanken auf einen Zettel schreiben
+- Hilfe holen oder später über die Situation sprechen
+- erst zuhören und dann antworten
+> „Welche dieser Ideen könnte für dich funktionieren?“
+
+## 9. Konkrete Vereinbarung
+~ Beispiel: „Wenn ich merke, dass ich wütend werde, zeige ich Frau/Herrn ______ das vereinbarte Zeichen und atme dreimal tief durch.“
+:::merke Unsere Vereinbarung
+___ Wenn … (2)
+___ Dann mache ich … (2)
+___ Dabei unterstützt mich … (1)
+___ Wir überprüfen es am … (1)
+:::
+
+## 10. Abschluss
+> „Was nimmst du aus unserem Gespräch mit?“
+> „Was kann ich tun, damit du dein Ziel besser erreichst?“
+> „Woran merken wir, dass es besser läuft?“
+> „Es muss nicht sofort perfekt klappen. Wichtig ist, dass du weiter übst. Ich traue dir zu, dass du das ausprobieren kannst.“
+
+## Wichtige Gesprächsregeln
+- ruhig und wertschätzend sprechen
+- kurze Fragen stellen und Zeit zum Antworten geben
+- nicht beschämen, drohen oder unter Druck setzen
+- Verhalten kritisieren, nicht die Person
+- bei starken Gefühlen zuerst beruhigen, dann besprechen
+- keine absolute Geheimhaltung versprechen, wenn eine Gefährdung bestehen könnte
+
+___ Notizen (6)
+
+:::merke Merksatz
+Verstehen vor Bewerten – Ressourcen vor Defiziten – kleine Schritte vor großen Forderungen.
+:::
+:::achtung Hinweis
+Dieser Leitfaden ersetzt keine fachliche Diagnostik oder Beratung. Bei anhaltender starker Belastung, Gewalt, Selbstgefährdung oder Gefährdung anderer sollte fachliche Unterstützung einbezogen werden.
+:::
+</script>
+
+<script type="text/x-leitfaden" data-id="druck-zuhause">
+titel: Erstgespräch „Druck zuhause“
+untertitel: Haltung: neugierig, nicht wertend. Das Kind ist Experte für sein Leben.
+zielgruppe: 5. Klasse
+dauer: 20–30 Min.
+thema: Familie
+schlagworte: Genogramm, Familienbrett, Wunderfrage, zirkuläre Fragen, Kinderschutz
+---
+[[Name]] [[Datum]]
+
+## 1. Ankommen & Rahmen | 3–5 Min.
+> „Schön, dass du da bist. Weißt du, warum wir uns heute treffen?“
+~ Schweigepflicht kindgerecht erklären:
+> „Was du hier sagst, bleibt bei mir. Nur wenn ich mir große Sorgen mache, dass dir jemand wehtut, muss ich mir Hilfe holen – aber nicht hinter deinem Rücken.“
+> „Du darfst jederzeit sagen: Darüber will ich nicht reden.“
+
+## 2. Ressourcen zuerst | 3 Min.
+> „Was machst du richtig gern?“
+> „Was kannst du gut? Was würden deine Freunde sagen, was du gut kannst?“
+
+## 3. Familiensystem erkunden | 5 Min.
+> „Wer gehört alles zu deiner Familie? Magst du sie mal aufmalen?“
+~ Genogramm oder Familienbrett mit Figuren nutzen.
+> „Wer steht wem besonders nah?“
+> „Zu wem gehst du, wenn es dir nicht gut geht?“
+
+## 4. Den Druck verstehen | 7–10 Min.
+> „Wenn du ‚Druck zuhause‘ hörst – was fällt dir da ein?“
+### Skalierung
+> „Von 0 bis 10 – wie groß ist der Druck gerade?“
+> „Was macht, dass es eine 6 ist und keine 8?“
+[skala 0-10 | kein Druck | riesiger Druck]
+### Zirkuläre Fragen
+> „Was glaubst du, was sich deine Mama / dein Papa für dich wünscht?“
+> „Wer in deiner Familie merkt als Erstes, dass es dir nicht gut geht?“
+> „Was würde deine Schwester / dein Bruder sagen, worüber bei euch am meisten gestritten wird?“
+### Ausnahmen
+> „Wann ist der Druck kleiner? Was ist dann anders?“
+
+## 5. Wünsche & Lösungen | 3–5 Min.
+:::uebung Wunderfrage
+> „Stell dir vor, eine Fee zaubert heute Nacht und der Druck ist weg. Woran merkst du das morgen früh als Erstes? Wer merkt es noch?“
+:::
+> „Was hat dir bisher schon ein bisschen geholfen?“
+
+## 6. Abschluss | 3 Min.
+> „Wie war das Gespräch für dich? Daumen hoch, Mitte oder runter?“
+> „Was soll ich mir besonders merken?“
+> „Wollen wir uns nochmal treffen? Darf ich mit deinen Eltern sprechen – und worüber?“
+~ Wertschätzung:
+> „Ich finde es mutig, dass du mir das erzählt hast.“
+
+:::kinderschutz Kinderschutz
+Bei Anzeichen von Gewalt, Vernachlässigung oder massiver Angst gilt der Schutzauftrag nach § 8a SGB VIII. Nicht weiter nachbohren – dokumentieren und eine insoweit erfahrene Fachkraft hinzuziehen.
+:::
+:::info Material
+Papier & Stifte, Figuren/Steine fürs Familienbrett, Skala zum Zeigen (Smileys 0–10)
+:::
+___ Notizen (8)
+</script>
+
+<script type="text/x-leitfaden" data-id="werkzeuge-5">
+titel: Neue Werkzeuge für schwierige Situationen
+untertitel: Für ein Einzelgespräch mit einem Kind der 5. Klasse (ca. 10–11 Jahre), das Schwierigkeiten im emotional-sozialen Bereich hat.
+zielgruppe: 5. Klasse
+dauer: 15–25 Min.
+thema: Emotionen & Werkzeuge
+schlagworte: Wut, Gefühlsthermometer, Rollenspiel, Ampel, Atmung, Wenn-dann-Plan, lösungsorientiert
+---
+## Vorbereitung
+- **Zeitpunkt:** Das Gespräch nicht direkt nach einem Vorfall führen. Das Kind sollte ruhig sein, sonst lernt es nichts. 15–25 Minuten einplanen, ungestört.
+- **Setting:** Eher schräg zum Kind sitzen als frontal gegenüber. Stifte, Papier oder Karten helfen, weil Kinder mit etwas in der Hand oft leichter reden.
+- **Haltung:** Sie sind verbündet gegen das Problem, nicht gegen das Kind.
+- **Ein Ziel pro Gespräch:** Das Kind soll mit einem neuen Werkzeug rausgehen, nicht mit fünf.
+:::merke Grundsatz
+„Das Problem ist das Problem, nicht das Kind.“
+:::
+
+## Phase 1: Ankommen und Beziehung | 2–3 Min.
+Positiv und ohne Vorwurf beginnen.
+> „Schön, dass du da bist. Du bist nicht hier, weil du Ärger hast. Ich möchte mit dir überlegen, wie es dir in manchen Situationen leichter gehen kann.“
+~ Kurz nach einer Stärke oder einem Interesse fragen (Fußball, Minecraft, Tiere …). Darauf kann man später zurückgreifen.
+
+## Phase 2: Situation beschreiben | 5 Min.
+Das Kind soll erzählen, ohne dass Sie bewerten. Konkrete Fragen funktionieren besser als „Warum?“, weil „Warum?“ Kinder in die Verteidigung drängt.
+> „Erzähl mal, was genau passiert ist, als …?“
+> „Wer war dabei? Wo war das?“
+> „Was hast du dann gemacht?“
+~ Das Gehörte spiegeln, zum Beispiel:
+> „Also, der Jonas hat deine Mütze genommen, und dann bist du richtig sauer geworden.“
+
+## Phase 3: Gefühle und Körper wahrnehmen | 5 Min.
+Viele Kinder mit sozial-emotionalen Schwierigkeiten merken ihre Wut erst, wenn sie schon „explodiert“ sind. Hier geht es um die Frühwarnzeichen.
+:::uebung Gefühlsthermometer
+Skala 0–10, auf Papier gezeichnet.
+> „Wie heiß war deine Wut da? Und bei welcher Zahl merkst du, dass es gefährlich wird?“
+[skala 0-10 | ganz ruhig | explodiert]
+:::
+- **Körpersignale:** „Wo im Körper merkst du die Wut zuerst? Im Bauch, in den Fäusten, im Kopf?“
+- **Gefühle benennen:** Bei Bedarf Gefühlskarten oder Emojis zeigen. Oft steckt hinter Wut Scham, Angst oder das Gefühl, ungerecht behandelt zu werden.
+
+## Phase 4: Ausnahmen und Stärken finden | 3 Min.
+Dieser Teil kommt aus der lösungsorientierten Gesprächsführung und ist sehr wirksam:
+> „Gab es schon mal eine Situation, in der du fast ausgerastet wärst, aber es nicht passiert ist? Was hast du da anders gemacht?“
+Was das Kind schon kann, wird zum Ausgangspunkt für das neue Werkzeug.
+
+## Phase 5: Werkzeug auswählen und üben | 5–8 Min.
+2–3 Werkzeuge vorstellen und das Kind wählen lassen. Wer selbst wählt, macht eher mit.
+| Werkzeug | So geht's | Gut für |
+| Stopp – Atmen – Denken – Handeln | „Stopp!“ innerlich sagen, 3× tief atmen, überlegen, was man tun könnte, dann erst handeln | Wut, Impulsivität |
+| Ampel | Rot = anhalten, Gelb = überlegen, Grün = gute Lösung ausprobieren | Visuell denkende Kinder |
+| Viereck-Atmung | 4 Sek. ein, 4 halten, 4 aus, 4 halten (mit dem Finger ein Viereck nachfahren) | Aufregung, Angst |
+| Auszeit-Signal | Vereinbartes Zeichen (z. B. eine Karte auf den Tisch legen), dann darf das Kind kurz raus oder in eine Ruhe-Ecke | Wenn es in der Klasse eskaliert |
+| Wenn-dann-Plan | „Wenn jemand mich ärgert, dann gehe ich weg und sage es Frau X.“ | Wiederkehrende Auslöser |
+| Superhelden-Frage | „Was würde [Lieblingsheld] jetzt machen?“ | Perspektivwechsel, macht Spaß |
+| Ich-Satz | „Ich bin sauer, weil … Ich will, dass …“ | Konflikte mit Mitschülern |
+:::tipp Unbedingt üben
+Die Situation aus Phase 2 kurz nachspielen (Rollenspiel), diesmal mit dem neuen Werkzeug. Auch Rollentausch geht: Das Kind spielt den Lehrer, Sie spielen das Kind.
+:::
+
+## Phase 6: Abschluss und Vereinbarung | 2–3 Min.
+- **Zusammenfassen lassen:** „Erklär mir nochmal in deinen Worten, was du nächstes Mal machst.“
+- **Werkzeugkarte:** Das Werkzeug gemeinsam auf eine kleine Karte fürs Mäppchen oder den Tisch schreiben oder malen.
+- **Zuversicht abfragen:** „Wie sicher bist du von 0–10, dass du das schaffst?“ Bei einer 4: „Was bräuchtest du für eine 5?“
+- **Nachtreffen vereinbaren:** „Wir sprechen nächste Woche wieder, wie es geklappt hat.“
+- **Positiv enden:** Die Mitarbeit konkret loben.
+> „Du hast ehrlich erzählt, obwohl das nicht leicht war. Das finde ich stark.“
+
+:::kasten Meine Werkzeugkarte
+[[Mein Werkzeug]]
+[[So geht's]]
+[[Nachtreffen am]]
+:::
+
+## Hilfreiche Formulierungen
+| Statt … | Besser … |
+| „Warum hast du das gemacht?“ | „Was war da los?“ / „Was ist in dir passiert?“ |
+| „Du musst dich beherrschen!“ | „Was könnte dir helfen, ruhig zu bleiben?“ |
+| „Das war falsch.“ | „Hat das geklappt, was du wolltest?“ |
+| „Immer machst du …“ | „Letzten Dienstag, als …“ |
+| „Versprich mir, dass …“ | „Was willst du nächstes Mal ausprobieren?“ |
+
+## Nach dem Gespräch
+- **Andere Lehrkräfte informieren,** besonders über das Auszeit-Signal, damit alle gleich reagieren.
+- **Erfolge sichtbar machen:** Das Kind loben, wenn es das Werkzeug benutzt, auch wenn es nur teilweise klappt. Ein kleiner Punkteplan kann helfen.
+- **Rückschläge einplanen:** „Es hat nicht geklappt“ zeigt nicht, dass das Werkzeug schlecht ist. Es heißt nur, dass weiter geübt werden muss. Im Folgegespräch fragen: „Was hat schon ein bisschen funktioniert?“
+- **Eltern einbeziehen,** wenn das passt, damit das Werkzeug auch zu Hause benutzt wird.
+- **Weitere Hilfe prüfen:** Wenn die Schwierigkeiten stark sind oder anhalten, Schulsozialarbeit, Schulpsychologie oder Förderschwerpunkt ESE hinzuziehen.
+___ Notizen (5)
+</script>
+
+<script type="text/x-leitfaden" data-id="aufarbeitung-7">
+titel: Aufarbeitungsstunde nach dem Vorfall
+untertitel: Ablauf und Gesprächsleitfaden für die Lehrkraft, nachdem eine Schülerin in der Klasse geschlagen wurde.
+zielgruppe: Klasse 7
+dauer: 45 Min.
+thema: Klasse & Krise
+schlagworte: Gewalt, Gerüchte, Videos, Sitzkreis, Klassengespräch, Nachsorge
+---
+## Überblick
+| Phase | Dauer | Ziel |
+| 1. Einstieg | ca. 5 Min. | Anlass benennen, Gesprächsregeln vereinbaren |
+| 2. Fakten klären | 5–10 Min. | Gesichertes sagen, Gerüchte stoppen, Videos ansprechen |
+| 3. Gefühle und Erleben | 10–15 Min. | Raum für Reaktionen, offene Fragen |
+| 4. Einordnung | ca. 10 Min. | Klare Haltung gegen Gewalt, Tat verurteilen statt Person |
+| 5. Ausblick | 5–10 Min. | Unterstützung für die Mitschülerin, Ansprechpersonen |
+| 6. Abschluss | ca. 2 Min. | Ruhiges Ende, Angebot für Einzelgespräche |
+
+## Vorbereitung
+### Mit der Schulleitung klären
+- **Was darf gesagt werden?** Zur Suspendierung genügt meist: „Die Schule hat Maßnahmen ergriffen.“ Konkrete Strafen und Details zum Schüler sind vertraulich.
+- **Wie geht es der Mitschülerin?** Nur sagen, was die Familie freigegeben hat. Vorher fragen, ob und wie sie erwähnt werden soll und ob eine Karte der Klasse recht wäre.
+- **Wer kommt dazu?** Nach Möglichkeit Schulsozialarbeit oder Schulpsychologie, damit sich jemand um Kinder kümmern kann, die emotional reagieren.
+### Klasse kennen
+- Wer hat den Vorfall direkt gesehen, wer ist mit wem befreundet, wer könnte besonders belastet sein?
+- Welche Gerüchte oder Videos kursieren gerade?
+### Raum
+Sitzkreis. Zettel und Stifte für anonyme Fragen bereitlegen. Namen der Ansprechpersonen an die Tafel schreiben.
+:::achtung Was vermeiden?
+- Den Schüler vorführen, Schuld diskutieren lassen oder Mutmaßungen über das Warum zulassen
+- Dramatische Detailschilderungen, etwa wie sie gefallen ist
+- Informationen über die Mitschülerin, die die Familie nicht freigegeben hat
+- Versprechen, die man nicht halten kann („Er kommt nie wieder“, „So etwas passiert nie wieder“)
+- Die Stunde als Strafpredigt an die ganze Klasse
+:::
+:::info Lesehilfe
+Kursiv: was du tust. In der Sprechblase: was du sagen kannst. Angaben in [Klammern] anpassen.
+:::
+
+[seite]
+## 1. Einstieg | ca. 5 Min.
+~ Alle sitzen im Kreis. Warten, bis es ruhig ist.
+> „Heute machen wir keinen normalen Unterricht. Ihr wisst alle, dass [letzte Woche / am Dienstag] etwas sehr Schlimmes in unserer Klasse passiert ist. [Name der Schülerin] wurde geschlagen und musste mit dem Krankenwagen abgeholt werden. So etwas dürfen wir nicht einfach übergehen. Deshalb nehmen wir uns jetzt Zeit dafür.“
+> „Damit das gut klappt, brauchen wir ein paar Regeln: Wir hören einander zu und reden nacheinander. Niemand muss etwas sagen. Zuhören ist auch völlig in Ordnung. Wir lachen niemanden aus und machen keine Witze über das, was passiert ist. Was hier jemand über seine Gefühle sagt, erzählen wir nicht draußen weiter. Seid ihr damit einverstanden?“
+~ Auf Nicken oder Zustimmung warten.
+> „Wenn es jemandem zu viel wird, darf er oder sie kurz rausgehen. [Frau/Herr X] geht dann mit.“
+
+## 2. Fakten klären | ca. 5–10 Min.
+> „Ich sage euch jetzt, was wir sicher wissen. Es ist nicht viel, aber es stimmt.“
+> „[Name des Schülers] hat [Name der Schülerin] ins Gesicht geschlagen. Sie war danach bewusstlos und wurde ins Krankenhaus gebracht.“
+~ Nur was die Familie freigegeben hat, zum Beispiel:
+> „Ich habe mit ihrer Familie gesprochen. Es geht ihr [den Umständen entsprechend / schon etwas besser]. Sie freut sich, dass ihr an sie denkt.“
+~ Falls nichts freigegeben ist:
+> „Wie es ihr genau geht, ist ihre private Sache und die ihrer Familie. Deshalb erzähle ich dazu nichts Genaueres.“
+> „Die Schule hat Maßnahmen ergriffen. [Name des Schülers] ist im Moment nicht in der Schule. Was genau mit ihm passiert, besprechen die Schulleitung und seine Eltern. Das ist nicht unsere Aufgabe hier, und darüber diskutieren wir auch nicht.“
+> „Ich weiß, dass gerade viel erzählt wird. Manches davon stimmt, vieles wahrscheinlich nicht. Bitte erzählt nichts weiter, was ihr nicht sicher wisst. Gerüchte können Menschen sehr verletzen.“
+~ Falls es Videos oder Fotos gibt:
+> „Falls jemand Fotos oder Videos davon hat: Bitte löscht sie und schickt sie niemandem. Stellt euch vor, das wärt ihr, und alle schauen sich das an. Das Teilen kann außerdem strafbar sein.“
+
+## 3. Gefühle und Erleben | ca. 10–15 Min.
+> „Jetzt geht es um euch. So etwas zu erleben oder davon zu hören, macht etwas mit einem. Und jeder fühlt etwas anderes, das ist völlig normal.“
+> „Wir machen eine Runde. Wer möchte, beendet diesen Satz: ‚Als ich davon gehört oder es gesehen habe, habe ich mich … gefühlt.‘ Wer nichts sagen will, sagt einfach ‚weiter‘.“
+~ Jeden Beitrag stehen lassen, ohne ihn zu bewerten. Mögliche Reaktionen:
+| Reaktion im Kreis | Antwort |
+| Angst | „Danke, dass du das sagst. Das verstehe ich gut.“ |
+| Wut | „Wut ist verständlich. Wichtig ist, was wir mit ihr machen.“ |
+| „War mir egal“ oder Lachen (ruhig bleiben, nicht vorführen) | „Manche merken erst später, dass sie etwas beschäftigt. Das ist auch okay.“ |
+~ Falls jemand anfängt, Details zu schildern:
+> „Danke, ich merke, dass dich das sehr beschäftigt. Die Einzelheiten besprechen wir lieber nachher zu zweit, okay?“
+:::uebung Optional: anonyme Fragen
+> „Manche wollen ihre Fragen vielleicht lieber nicht laut sagen. Schreibt sie auf einen Zettel, ohne Namen. Ich lese einige vor und versuche, sie zu beantworten.“
+:::
+
+## 4. Einordnung | ca. 10 Min.
+> „Ich möchte euch jetzt ganz klar sagen, wie ich das sehe.“
+> „Streit gibt es. Man kann wütend sein, man kann sich ärgern, man kann sich auch mal anschreien. Aber zuschlagen ist eine Grenze, die man nie überschreiten darf. Egal, was vorher passiert ist.“
+> „Und ihr habt gesehen, wie gefährlich so ein Schlag sein kann. Ein Schlag ins Gesicht ist kein Spaß und keine kleine Rangelei. Jemand kann dabei schwer verletzt werden.“
+> „Was [Name des Schülers] getan hat, war falsch, und es hatte schlimme Folgen. Trotzdem möchte ich nicht, dass jetzt über ihn hergezogen wird. Wir verurteilen die Tat. Wir machen aber keinen Menschen fertig.“
+> „Ich möchte mich auch bei allen bedanken, die geholfen haben: die Erwachsene geholt haben, die bei [Name der Schülerin] geblieben sind. Das war genau richtig.“
+~ Kurze Sammelrunde, Antworten an die Tafel:
+> „Was kann man tun, wenn man merkt, dass ein Streit gleich eskaliert, egal ob man selbst drinsteckt oder zuschaut?“
+~ Erwartbare Antworten, notfalls ergänzen: weggehen, tief durchatmen, Abstand nehmen, nicht anstacheln, nicht filmen, sofort eine Lehrkraft holen.
+
+## 5. Ausblick | ca. 5–10 Min.
+> „Wie können wir [Name der Schülerin] zeigen, dass wir an sie denken?“
+~ Nur wenn die Familie einverstanden ist:
+> „Ich habe ihre Familie gefragt. Wir dürfen ihr eine Karte schreiben. Wer möchte, schreibt einen Satz darauf.“
+> „Wenn sie wieder in die Schule kommt: Bitte begrüßt sie ganz normal und freundlich. Fragt sie nicht aus. Wenn sie darüber reden will, macht sie das von selbst.“
+> „Und wenn euch das Ganze in den nächsten Tagen noch beschäftigt, wenn ihr schlecht schlaft, Angst habt oder einfach reden wollt: Kommt zu mir, zu [Name Schulsozialarbeit] oder zu [Name Vertrauenslehrkraft]. Die Namen stehen an der Tafel. Niemand ist komisch, weil er Hilfe braucht.“
+
+## 6. Abschluss | ca. 2 Min.
+> „Zum Schluss noch eine kurze Runde. Wer möchte, sagt ein Wort oder einen Satz dazu, wie es ihm jetzt geht oder was er mitnimmt.“
+> „Danke euch. Ihr wart heute sehr ehrlich und habt euch gegenseitig zugehört. Das war nicht leicht, und ich finde, ihr habt das gut gemacht.“
+~ Am Ende noch einmal anbieten: „Wer noch kurz mit mir reden will, kann jetzt gern dableiben.“ Die Klasse danach nicht direkt in eine Klassenarbeit schicken.
+
+## Für schwierige Momente
+| Situation | Reaktion |
+| „Sie hat ihn aber vorher provoziert!“ | „Vielleicht gab es vorher Streit. Aber nichts rechtfertigt einen Schlag. Das Warum besprechen wir hier nicht.“ |
+| „Wird er von der Schule geworfen?“ | „Das entscheiden die Schulleitung und seine Eltern. Darüber kann und darf ich nicht sprechen.“ |
+| „Kommt er wieder in unsere Klasse?“ | „Das weiß ich noch nicht. Wenn es so weit ist, sprechen wir vorher darüber.“ |
+| Ein Kind weint | Ruhig hingehen, Taschentuch geben. „Das ist völlig okay.“ Fragen, ob es kurz rausgehen möchte, mit Begleitung. |
+| Kichern oder Witze | Ruhig, nicht vorführen. „Manchmal lacht man, weil etwas zu viel ist. Hier möchte ich trotzdem, dass wir ernst bleiben.“ |
+| Freunde des Schülers verteidigen ihn | „Ich verstehe, dass er euer Freund ist und dass das schwer für euch ist. Das darf er auch bleiben. Trotzdem war die Tat falsch.“ |
+
+## Nachbereitung
+[ ] Die Klasse in den nächsten Tagen beobachten, vor allem direkte Zeuginnen und Zeugen und die Freundinnen und Freunde beider Beteiligten.
+[ ] Eltern per Elternbrief informieren, abgestimmt mit der Schulleitung.
+[ ] Kurz schriftlich festhalten, wie die Stunde verlaufen ist und welche Auffälligkeiten es gab.
+[ ] Eine zweite Stunde vor der Rückkehr des Schülers planen, abgestimmt mit Schulleitung und Schulsozialarbeit: Wie gehen wir wieder gut miteinander um?
+___ Verlauf der Stunde und Auffälligkeiten (6)
+</script>
+
+<script type="text/x-leitfaden" data-id="selbstverletzung">
+titel: Selbstverletzendes Verhalten
+untertitel: Beratungsgespräch mit einer Schülerin · systemisch-lösungsorientiert · mit Übungen, Arbeitsblättern und Platz für Notizen
+zielgruppe: Jugendliche
+dauer: 45–60 Min.
+thema: Kinderschutz
+schlagworte: Selbstverletzung, Suizidalität, Sicherheitsplan, Notfallkoffer, Netzwerkkarte, Spannungskurve, Missbrauch, § 8a SGB VIII, § 4 KKG
+---
+[[Datum / Uhrzeit]] [[Schülerin (Kürzel, keine Klarnamen)]] [[Alter / Klasse]] [[Gesprächsführung]]
+[[Anlass / Wer hat das Gespräch angeregt?]] [[Bisherige Gespräche / Vorkontakte]] [[Einbezogene Fachkräfte (z. B. insoweit erfahrene Fachkraft)]]
+
+:::vertraulich Vertraulich
+Dieses Dokument enthält besonders schützenswerte Daten (Gesundheit, mögliche Kindeswohlgefährdung). Verschlossen aufbewahren, nicht in der Schülerakte ablegen, Weitergabe nur im Rahmen des Kinderschutzverfahrens bzw. mit Einwilligung.
+:::
+:::info Aufbau
+- 1 · Vor dem Gespräch: Haltung, Rolle, Kinderschutz, Vorbereitung
+- 2 · Gesprächsablauf in acht Phasen, mit Formulierungshilfen
+- 3 · Arbeitsblätter für die Schülerin (Kopiervorlagen)
+- 4 · Nach dem Gespräch: Dokumentation, Einschätzung, Selbstfürsorge
+- 5 · Hilfsangebote und Notrufnummern
+Der Leitfaden ist eine Orientierung und ersetzt weder Fachberatung noch das Kinderschutzkonzept der Schule. Nicht jede Phase und jede Übung muss in einem Gespräch vorkommen. Tempo und Tiefe bestimmt die Schülerin.
+:::
+
+[seite]
+## 1 · Vor dem Gespräch
+### Die eigene Rolle klären
+- **Beratung, keine Therapie.** Ziel ist es, Kontakt herzustellen, zu stabilisieren, die Gefährdung einzuschätzen und den Weg zu weiterführender Hilfe zu öffnen (Beratungsstelle, Kinder- und Jugendpsychotherapie, Kinder- und Jugendpsychiatrie).
+- **Nicht allein handeln.** Bei Hinweisen auf Kindeswohlgefährdung besteht Anspruch auf Beratung durch eine insoweit erfahrene Fachkraft (§ 4 KKG, § 8b SGB VIII), pseudonymisiert. Schulleitung und Schutzkonzept der Schule beachten.
+- **Keine falschen Versprechen.** Absolute Verschwiegenheit nicht zusichern. Stattdessen Transparenz: „Ich unternehme nichts hinter deinem Rücken.“
+:::kinderschutz Systemisch arbeiten heißt hier nicht: die Familie an einen Tisch holen
+Weil es Hinweise auf Missbrauch in der Familie gibt, gilt: **Schutz geht vor Systemarbeit.** Eltern oder Angehörige werden nur informiert oder einbezogen, wenn eine Gefährdungseinschätzung ergeben hat, dass dadurch der Schutz der Schülerin nicht in Frage gestellt wird (vgl. § 4 Abs. 1 KKG, § 8a SGB VIII). Lebt eine möglicherweise übergriffige Person im Haushalt, kann ein Elterngespräch die Schülerin gefährden, unter Druck setzen oder Beweise beeinträchtigen.
+Der systemische Blick zeigt sich in diesem Gespräch anders: Beziehungen und Ressourcen sichtbar machen, nach der Funktion des Verhaltens fragen, mit zirkulären, Skalierungs- und Ausnahmefragen arbeiten, die Schülerin als Expertin für ihr Leben behandeln.
+:::
+:::achtung Keine Befragung zum Missbrauch
+Keine Detail- oder Suggestivfragen („Hat dein Vater dich angefasst?“). Das kann retraumatisieren und eine spätere Aussage im Strafverfahren entwerten. Zuhören, offen lassen, Aussagen möglichst wörtlich notieren. Die Aufklärung übernehmen Jugendamt und Ermittlungsbehörden.
+:::
+### Checkliste Vorbereitung
+[ ] Ruhiger, ungestörter Raum; Sitzordnung über Eck, Tür nicht verstellt
+[ ] Genug Zeit (45–60 Min.) und danach kein Termin, der drängt
+[ ] Wasser, Taschentücher, Papier, Stifte, ggf. Skalenkarten 0–10, Igelball, Knete
+[ ] Arbeitsblätter aus Teil 3 ausgedruckt
+[ ] Notfallnummern und Kontakt der insoweit erfahrenen Fachkraft griffbereit
+[ ] Eine Kollegin oder ein Kollege ist informiert und während des Gesprächs erreichbar
+[ ] Ich weiß, wer nach dem Gespräch für die Schülerin da ist (nächste Unterrichtsstunde, Heimweg)
+___ Was weiß ich schon? Woher? Was davon sind Fakten, was Vermutungen? (5)
+
+### Haltung
+| Hilfreich | Eher schädlich |
+| Ruhig, interessiert, „respektvolle Neugier“ für das Verhalten | Sichtbares Erschrecken, Ekel, Mitleid |
+| Selbstverletzung als (bisherige) Bewältigungsstrategie verstehen | Moralisieren, „Versprich mir, dass du das nie wieder tust“ |
+| Die Schülerin entscheidet, was und wie viel sie erzählt | Bohren, Wunden zeigen lassen, Details erfragen |
+| Kleine, realistische nächste Schritte | Sofortige Komplettlösung, Druck |
+| Transparenz über alles, was ich als Nächstes tue | Heimliche Weitergabe, Überrumpeln |
+| Gefühle bestätigen, Verhalten nicht bewerten | „Das ist doch nur, um Aufmerksamkeit zu bekommen“ |
+### Systemische Grundhaltungen kurz
+- **Ressourcenorientierung:** Sie hat bisher überlebt und Wege gefunden. Was davon ist hilfreich?
+- **Funktionalität:** Jedes Symptom erfüllt im Kontext einen Zweck. Zuerst verstehen, dann gemeinsam nach weniger schädlichen Wegen für denselben Zweck suchen.
+- **Kontext:** Wer ist beteiligt, wer weiß was, wer reagiert wie? Wo gibt es Ausnahmen?
+- **Auftragsorientierung:** Welchen Auftrag hat die Schülerin, welchen haben Schule und Kinderschutz? Beide offen benennen.
+- **Nicht-Wissen:** Sie kennt ihr Leben am besten. Hypothesen bleiben Hypothesen.
+___ Meine Hypothesen (vorläufig!) und meine eigenen Gefühle zum Thema (4)
+___ Was ist mein Ziel für dieses Gespräch? Was ist realistisch? (3)
+
+[seite]
+## 2 · Gesprächsablauf
+| Phase | Inhalt | Zeit |
+| 1 Ankommen & Rahmen | Begrüßung, Anlass, Vertraulichkeit transparent machen | 5–10 Min. |
+| 2 Anliegen & Auftrag | Was will die Schülerin? Was muss die Schule? | 5 Min. |
+| 3 Verstehen | Selbstverletzung, Funktion, Spannungskurve, Wundversorgung | 10–15 Min. |
+| 4 Sicherheit | Suizidalität direkt ansprechen | 5 Min. |
+| 5 System & Ressourcen | Netzwerkkarte, zirkuläre und Ausnahmefragen | 10 Min. |
+| 6 Hinweise auf Missbrauch | Nur falls sie es anspricht: zuhören, glauben, nicht befragen | flexibel |
+| 7 Alternativen | Notfallkoffer, Skills | 10 Min. |
+| 8 Abschluss | Sicherheitsplan, Vereinbarungen, nächster Termin | 5–10 Min. |
+
+## Phase 1 · Ankommen & Rahmen | 5–10 Min.
+> „Schön, dass du da bist. Wir haben bis … Uhr Zeit, niemand stört uns.“
+> „Ich habe dich eingeladen, weil ich mir Sorgen mache. [Konkreter, wertfreier Anlass, z. B.: Mir sind Verletzungen an deinem Arm aufgefallen.]“
+> „Du musst heute nichts erzählen, was du nicht möchtest. Wenn eine Frage zu viel ist, sag einfach ‚Stopp‘.“
+> „Was du mir erzählst, bleibt grundsätzlich bei mir. Eine Ausnahme gibt es: Wenn ich merke, dass du in Gefahr bist, muss ich mir Hilfe holen. Das mache ich dann aber nicht hinter deinem Rücken, sondern sage es dir vorher.“
+:::uebung Übung · Wetterbericht (Einstieg)
+> „Wenn deine Stimmung heute ein Wetter wäre, welches wäre es?“ Danach: „Und wie war das Wetter in den letzten Wochen meistens?“
+Niedrigschwelliger Einstieg ohne Druck, über Gefühle zu sprechen. Alternativ das Stimmungsthermometer (Arbeitsblatt A) verwenden.
+:::
+___ Notizen Phase 1: Wetter / erster Eindruck / Körpersprache (4)
+
+## Phase 2 · Anliegen & Auftrag klären | 5 Min.
+> „Was müsste heute passieren, damit du sagst: Das hat sich gelohnt?“
+> „Was hättest du dir gewünscht, wenn du selbst entscheiden hättest können, ob dieses Gespräch stattfindet?“
+> „Wer hat bisher etwas bemerkt? Wie haben die reagiert? Was war daran hilfreich, was nicht?“
+> „Ich habe auch einen Auftrag: dafür zu sorgen, dass du sicher bist. Wie geht es dir damit?“
+:::tipp Tipp
+Wenn die Schülerin „nichts“ will, ist das ein legitimer Auftrag. Dann kann der Auftrag lauten: „Wie können wir das Gespräch so gestalten, dass es für dich möglichst wenig unangenehm ist?“ Das schafft Beziehung.
+:::
+___ Auftrag der Schülerin (wörtlich) / mein Auftrag (4)
+
+## Phase 3 · Das Verhalten verstehen | 10–15 Min.
+~ Ruhig und sachlich fragen, so selbstverständlich wie bei Kopfschmerzen. Das Ziel ist Verstehen, nicht Kontrolle.
+> „Ich habe den Eindruck, dass du dich manchmal selbst verletzt. Stimmt das?“
+> „Seit wann ist das so? Wie oft ungefähr, in letzter Zeit mehr oder weniger?“
+> „Was hilft dir das in dem Moment? Was ist danach anders?“
+> „Gibt es etwas, das es meistens auslöst, zum Beispiel bestimmte Orte, Zeiten oder Menschen?“
+> „Wie versorgst du die Wunden? Gab es schon mal eine Verletzung, die tiefer war oder sich entzündet hat?“
+> „Wer weiß davon?“
+:::achtung Medizinisch abklären
+Tiefe, klaffende oder entzündete Wunden, Verbrennungen, Einnahme von Substanzen → zeitnah ärztliche Versorgung organisieren. Nicht selbst Wunden ansehen, wenn sie das nicht ausdrücklich möchte.
+:::
+:::uebung Übung · Spannungskurve (Arbeitsblatt B)
+Gemeinsam eine typische Situation auf einer Kurve von 0 bis 100 einzeichnen:
+=> Auslöser → Gedanken → Gefühle → Körper → Handlung → danach
+> „Ab welchem Punkt merkst du, dass es kippt?“
+> „Bei welchem Wert könntest du noch etwas anderes tun?“
+Macht sichtbar, dass Anspannung ansteigt und wieder abfällt, und wo ein „Fenster“ für Alternativen ist (meist unter ca. 70).
+:::
+___ Notizen Phase 3: Häufigkeit, Art, Funktion, Auslöser (5)
+
+## Phase 4 · Sicherheit und Suizidalität | 5 Min.
+Selbstverletzung ist meist nicht suizidal gemeint, kann aber zusammen mit Suizidgedanken auftreten. Besonders nach Missbrauchserfahrungen sollte immer direkt nachgefragt werden. Das Fragen erhöht das Risiko nicht, sondern entlastet.
+> „Manche Jugendliche, die sich verletzen, denken auch manchmal daran, nicht mehr leben zu wollen. Kennst du solche Gedanken?“
+> „Wie oft? Wie konkret? Hast du dir überlegt, wie oder wann?“
+> „Hast du schon einmal versucht, dir das Leben zu nehmen?“
+> „Was hat dich bisher davon abgehalten?“
+> „Wie sicher fühlst du dich, wenn du heute nach Hause gehst? (Skala 0–10)“
+| Einschätzung | Merkmale | Handeln |
+| (rot) **Rot** | Konkreter Plan, Mittel verfügbar, Abschiedsgedanken, kann sich nicht distanzieren; oder: akute Gefahr zu Hause | **Nicht allein lassen.** Schulleitung informieren; Kinder- und Jugendpsychiatrie / Notruf 112; bei häuslicher Gefahr Jugendamt (Inobhutnahme) bzw. Polizei 110 |
+| (gelb) **Gelb** | Passive Todeswünsche, keine konkreten Pläne, kann Absprachen treffen | Sicherheitsplan erstellen, zeitnahe Anbindung an Fachstelle, Fallberatung mit insoweit erfahrener Fachkraft, engmaschiger Kontakt |
+| (gruen) **Grün** | Keine Suizidgedanken, Selbstverletzung zur Spannungsregulation | Notfallkoffer, Beratung/Therapie anbahnen, Folgetermin |
+:::kinderschutz Unabhängig von der Ampel
+Die Hinweise auf Missbrauch machen eine Gefährdungseinschätzung nach § 8a SGB VIII / § 4 KKG erforderlich.
+:::
+___ Notizen Phase 4: Aussagen zu Suizidgedanken (wörtlich), Einschätzung (5)
+
+## Phase 5 · System & Ressourcen | 10 Min.
+:::uebung Übung · Netzwerkkarte (Arbeitsblatt C)
+Die Schülerin steht in der Mitte. Sie trägt Menschen (auch Tiere, Orte, Online-Kontakte) ein: je näher, desto wichtiger oder vertrauter. Die vier Felder sind Familie, Schule, Freundschaften und Sonstige/Fachleute.
+> „Wen möchtest du eintragen? Du entscheidest, wer draufkommt und wer nicht.“
+> „Bei wem fühlst du dich sicher? Wer tut dir gut?“
+> „Wen würdest du gern näher haben? Wen weiter weg?“
+Nicht kommentieren, wer fehlt oder wo jemand steht. Auffälligkeiten (z. B. Familienmitglieder weit außen oder durchgestrichen) nur notieren und nicht deuten oder nachbohren.
+:::
+### Systemische Fragen zur Auswahl
+:::raster
+:::kasten Zirkuläre Fragen
+> „Wenn deine beste Freundin hier säße, was würde sie sagen, was dir guttut?“
+> „Wer in deinem Leben würde als Erstes merken, dass es dir besser geht? Woran?“
+> „Was glaubst du, was dein jüngeres Ich von vor zwei Jahren dir heute raten würde?“
+:::
+:::kasten Skalierungsfragen
+> „Auf einer Skala von 0 bis 10: Wie gut kommst du gerade zurecht?“
+> „Was macht, dass es eine 3 ist und keine 2?“
+> „Was wäre ein kleines Zeichen dafür, dass es einen halben Punkt höher geht?“
+:::
+:::kasten Ausnahmefragen
+> „Gab es Tage, an denen der Druck da war und du dich nicht verletzt hast? Was war da anders?“
+> „Wann ist es ein bisschen leichter?“
+:::
+:::kasten Ressourcenfragen
+> „Was kannst du gut? Was machst du gern?“
+> „Wie hast du es geschafft, trotz allem jeden Tag in die Schule zu kommen?“
+:::
+:::
+:::achtung Vorsicht mit der „Wunderfrage“
+Bei traumatisierten Jugendlichen kann sie überfordern oder Hoffnungslosigkeit verstärken. Besser kleinschrittig skalieren.
+:::
+[skala 0-10 | sehr schlecht | sehr gut]
+[[Skalenwert heute]] [[am Ende]]
+___ Notizen Phase 5: Ressourcen, sichere Personen, Ausnahmen (5)
+
+## Phase 6 · Wenn die Schülerin Missbrauch anspricht | flexibel
+| Tun | Nicht tun |
+| Ruhig bleiben, zuhören, Pausen aushalten | Detail-, „Warum“- oder Suggestivfragen stellen |
+| Glauben schenken und würdigen: „Gut, dass du mir das erzählst. Das war mutig.“ | Zweifel äußern oder mit Empörung über die Person reagieren |
+| Entlasten: „Du bist nicht schuld. Verantwortlich ist immer der Erwachsene.“ | Geheimhaltung versprechen |
+| Offen nachfragen, nur wenn nötig: „Magst du mir mehr erzählen?“ | Die beschuldigte Person oder die Eltern konfrontieren |
+| Wörtlich notieren, möglichst direkt danach | Eigenmächtig Anzeige erstatten, ohne Fachberatung |
+| Die nächsten Schritte ehrlich erklären | Körperliche Untersuchungen oder Fotos |
+:::merke Formulierung für Transparenz über nächste Schritte
+> „Was du mir erzählt hast, ist so wichtig, dass ich das nicht allein tragen möchte und darf. Ich werde mich mit einer Fachperson beraten, erst einmal ohne deinen Namen. Bevor irgendetwas weiter passiert, sprechen wir beide wieder miteinander. Was ist dir dabei wichtig? Wovor hast du Angst?“
+:::
+___ Notizen Phase 6: Aussagen der Schülerin möglichst wörtlich, mit Uhrzeit, ohne Interpretation (6)
+
+## Phase 7 · Alternativen finden | 10 Min.
+Anknüpfen an die Funktion aus Phase 3: Was soll die Selbstverletzung leisten (Druck abbauen, sich spüren, sich bestrafen, aus der Erstarrung kommen, Kontrolle)? Dann gemeinsam Strategien suchen, die dasselbe leisten, aber weniger schaden.
+:::uebung Übung · Notfallkoffer (Arbeitsblatt D)
+Die Schülerin füllt vier Felder: **Starke Reize** (z. B. Eiswürfel in der Hand, saure Bonbons, kaltes Wasser ins Gesicht, Igelball), **Bewegung** (Treppen laufen, Kissen schlagen, tanzen), **Ablenkung & Beruhigung** (Musik, Lieblingsserie, 5-4-3-2-1-Übung, Zählen) und **Kontakt** (wem schreiben, wen anrufen, krisenchat).
+> „Was davon hast du schon mal ausprobiert? Was davon könntest du ausprobieren?“
+> „Welche zwei Sachen könntest du diese Woche testen? Wir schauen nächstes Mal, wie es war.“
+:::
+:::tipp Rückfall ist kein Scheitern
+Jede Situation, in der sie es anders versucht hat, würdigen, auch wenn es nur kurz geklappt hat. Kein „Verbot“ und keinen „Vertrag gegen Selbstverletzung“ verlangen.
+:::
+___ Notizen Phase 7: Funktion → passende Alternativen (4)
+
+## Phase 8 · Abschluss & Vereinbarungen | 5–10 Min.
+:::uebung Übung · Mein Sicherheitsplan (Arbeitsblatt E)
+Gemeinsam ausfüllen, die Schülerin behält das Original (Foto aufs Handy anbieten). Kopie nur mit ihrem Einverständnis.
+:::
+> „Was nimmst du heute mit? Was war hilfreich, was war schwer?“
+> „Wo stehst du jetzt auf der Skala von vorhin?“
+> „Wie geht es jetzt für dich weiter, nächste Stunde und heute Nachmittag?“
+> „Ich möchte dich gern wiedersehen. Passt dir …?“
+> „Wenn vorher etwas ist: So erreichst du mich … Und wenn ich nicht da bin: …“
+:::merke Zum Schluss stärken
+Etwas Echtes, Würdigendes sagen. Zum Beispiel:
+> „Ich finde es stark, dass du heute so offen warst. Du musst damit nicht allein bleiben.“
+:::
+### Vereinbarungen
+| Was? | Wer? | Bis wann? |
+| | | |
+| | | |
+| | | |
+[[Nächster Termin]] [[Skala Ende ( / 10)]]
+___ Notizen Phase 8: Stimmung am Ende, Absprachen, offene Fragen (4)
+
+[seite]
+## 3 · Arbeitsblatt A · Mein Stimmungsthermometer
+[[Name/Kürzel]] [[Datum]]
+Wie geht es dir gerade? Kreuze an oder male dazu.
+[skala 0-10 | richtig schlecht | richtig gut]
+### Mein Wetter heute
+[ ] Sonne [ ] Wolken [ ] Nebel [ ] Regen [ ] Gewitter [ ] Sturm [ ] Schnee [ ] ________
+### Welche Gefühle sind gerade da? (mehrere möglich)
+[ ] traurig [ ] wütend [ ] ängstlich [ ] leer [ ] angespannt [ ] müde [ ] schuldig [ ] einsam [ ] erleichtert [ ] ruhig [ ] verwirrt [ ] beschämt [ ] hoffnungsvoll [ ] ________
+___ Wo im Körper spüre ich das? (3)
+___ Das möchte ich heute (nicht) besprechen: (3)
+___ Mein Stoppzeichen, wenn es mir zu viel wird: (2)
+
+[seite]
+## Arbeitsblatt B · Meine Spannungskurve
+[[Name/Kürzel]] [[Datum]]
+Denk an eine Situation, in der die Anspannung stark gestiegen ist. Zeichne ein, wie sie sich verändert hat.
+[kurve]
+| Schritt | Was war da? |
+| Auslöser: Was ist passiert? | |
+| Gedanken: Was ging mir durch den Kopf? | |
+| Gefühle & Körper | |
+| Was habe ich getan? | |
+| Danach: Wie ging es mir kurz danach, wie Stunden später? | |
+| Mein Fenster: Ab wann hätte ich noch etwas anderes tun können? Was? | |
+
+[seite]
+## Arbeitsblatt C · Meine Netzwerkkarte
+[[Name/Kürzel]] [[Datum]]
+Du bist in der Mitte. Trag Menschen, Tiere oder Orte ein, die in deinem Leben eine Rolle spielen. Je näher an der Mitte, desto wichtiger oder vertrauter. Du entscheidest, wer draufkommt. Markiere mit ★, bei wem du dich sicher fühlst.
+[netzwerkkarte]
+___ Wen hätte ich gern näher? Was würde dabei helfen? (4)
+
+[seite]
+## Arbeitsblatt D · Mein Notfallkoffer
+[[Name/Kürzel]] [[Datum]]
+Was kann ich tun, wenn der Druck steigt? Sammle Ideen, die zu dir passen. Kreise die zwei ein, die du als Erstes ausprobieren willst.
+:::raster
+:::kasten Starke Reize
+*z. B. Eiswürfel in der Hand, kaltes Wasser, saure Bonbons, Igelball, Pfefferminzöl riechen*
+:::
+:::kasten Bewegung
+*z. B. Treppen laufen, Kissen boxen, tanzen, Liegestütze, schnell gehen*
+:::
+:::kasten Ablenken & Beruhigen
+*z. B. laute Musik, 5-4-3-2-1 (5 Dinge sehen, 4 hören …), Rückwärtszählen, malen*
+:::
+:::kasten Kontakt
+*z. B. einer Freundin schreiben, krisenchat.de, Nummer gegen Kummer 116 111*
+:::
+:::
+___ Diese Sachen packe ich in einen echten Notfallkoffer (Box, Beutel, Handy-Ordner): (3)
+~ Tipp: Den Koffer dort aufbewahren, wo es oft schwierig wird. Ein Foto davon aufs Handy.
+
+[seite]
+## Arbeitsblatt E · Mein Sicherheitsplan
+[[Name/Kürzel]] [[Datum]]
+___ 1. Meine Warnsignale: Woran merke ich, dass es schwierig wird? (Gedanken, Gefühle, Situationen) (2)
+___ 2. Das kann ich selbst tun: (aus meinem Notfallkoffer) (2)
+___ 3. Orte und Menschen, die mich ablenken oder mir guttun: (2)
+___ 4. Menschen, die ich um Hilfe bitten kann: (Name und Telefonnummer) (2)
+___ 5. Erwachsene und Fachleute, die mir helfen: (Schule, Beratungsstelle …) (2)
+___ 6. Ein sicherer Ort, wenn ich mich zu Hause nicht sicher fühle: (1)
+:::achtung 7. Im Notfall rund um die Uhr
+Notruf 112 · Polizei 110 · Telefonseelsorge 0800 111 0 111 / 0800 111 0 222 · krisenchat.de (Chat, bis 25 J.) · Nummer gegen Kummer 116 111 (Mo–Sa 14–20 Uhr) · Hilfetelefon Sexueller Missbrauch 0800 22 55 530
+:::
+___ 8. Wofür es sich für mich lohnt / was mir wichtig ist: (2)
+
+[seite]
+## 4 · Nach dem Gespräch
+### Dokumentation (zeitnah, sachlich, getrennt von Interpretation)
+| Punkt | Notiz |
+| Datum, Dauer, Anwesende | |
+| Beobachtungen (sichtbare Verletzungen, Verhalten, Stimmung) | |
+| Aussagen der Schülerin (wörtlich, in Anführungszeichen) | |
+| Eigene Fragen (wörtlich, wenn es um Missbrauch ging) | |
+| Einschätzung Suizidalität (Rot / Gelb / Grün) und Begründung | |
+| Einschätzung Kindeswohl / Hinweise auf Gefährdung | |
+| Was wurde der Schülerin zugesagt? | |
+| Nächste Schritte | |
+### Nächste Schritte im Kinderschutz
+[ ] Schulleitung informiert (gemäß Schutzkonzept)
+[ ] Fallberatung mit insoweit erfahrener Fachkraft (pseudonymisiert) am: __________
+[ ] Gefährdungseinschätzung dokumentiert
+[ ] Schülerin über weiteres Vorgehen informiert
+[ ] Ggf. Meldung an das Jugendamt (§ 4 Abs. 3 KKG) am: __________
+[ ] Anbindung an Beratungsstelle / Therapie / Arzt angebahnt
+[ ] Folgetermin mit der Schülerin: __________
+### Selbstfürsorge
+Gespräche über Selbstverletzung und Missbrauch belasten. Das ist normal und kein Zeichen von Unprofessionalität.
+- Mit wem kann ich das Gespräch nachbesprechen (Supervision, Kollegin/Kollege, Schulpsychologie)?
+- Was brauche ich heute noch, um abzuschalten?
+- Wo sind meine Grenzen und meine Zuständigkeit?
+___ Reflexion: Was ist gut gelaufen? Was hat mich berührt? Was mache ich nächstes Mal anders? (5)
+
+## 5 · Hilfsangebote
+| Angebot | Kontakt |
+| Notruf / Rettungsdienst | 112 |
+| Polizei | 110 |
+| Nummer gegen Kummer (Kinder- und Jugendtelefon) | 116 111, Mo–Sa 14–20 Uhr; online: nummergegenkummer.de |
+| krisenchat (Chat-Beratung bis 25 Jahre, rund um die Uhr) | krisenchat.de |
+| TelefonSeelsorge (rund um die Uhr) | 0800 111 0 111 · 0800 111 0 222 · 116 123 |
+| Hilfetelefon Sexueller Missbrauch (auch für Fachkräfte) | 0800 22 55 530, hilfe-portal-missbrauch.de |
+| Medizinische Kinderschutzhotline (für Fachkräfte) | 0800 19 210 00 |
+| Ärztlicher Bereitschaftsdienst | 116 117 |
+| Österreich: Rat auf Draht | 147 |
+| Schweiz: Pro Juventute Beratung | 147 |
+### Lokale Kontakte (bitte ergänzen)
+| Stelle | Kontakt |
+| Jugendamt / ASD | |
+| Insoweit erfahrene Fachkraft | |
+| Kinder- und Jugendpsychiatrie (Notaufnahme) | |
+| Fachberatungsstelle sexualisierte Gewalt | |
+| Schulpsychologischer Dienst | |
+~ Stand: Dezember 2026. Nummern und Erreichbarkeiten vor dem Ausdrucken bitte kurz prüfen.
+</script>
+
+<script id="app">
+{
+const $=s=>document.querySelector(s);
+const IN_ART=typeof window.claude==='object'&&window.claude!==null&&typeof window.claude.use==='function';
+const SHELL=document.getElementById('shell').outerHTML;
+const LKEY='gl-material-v1';
+const WEB_URL='https://syl4r313-lab.github.io/gespraechsleitfaeden/';
+let DL=IN_ART?null:true;
+const dlOk=()=>!!DL;
+const TEMPLATE=`titel: Neuer Leitfaden
+untertitel: Worum geht es? Ein Satz genügt.
+zielgruppe:
+dauer:
+thema:
+schlagworte:
+---
+## 1. Ankommen | 5 Min.
+~ Was du tust, steht kursiv.
+> „Was du sagen kannst, steht in der Sprechblase.“
+- Ein Stichpunkt
+
+## 2. Nächste Phase | 10 Min.
+:::tipp Tipp
+Kästen fassen Wichtiges zusammen.
+:::
+___ Notizen (4)
+`;
+
+/* ---------- Parser ---------- */
+function parse(src){
+ const L=String(src||'').replace(/\r/g,'').split('\n');
+ const meta={};let i=0;
+ const sep=L.findIndex(l=>l.trim()==='---');
+ if(sep>-1&&L.slice(0,sep).every(l=>!l.trim()||/^[a-zäöüß]+:/i.test(l.trim()))){
+  for(const l of L.slice(0,sep)){const m=l.trim().match(/^([a-zäöüß]+):\s*(.*)$/i);if(m)meta[m[1].toLowerCase()]=m[2].trim()}
+  i=sep+1;
+ }
+ const root={k:'root',kids:[]},st=[root];let open=null;
+ const cur=()=>st[st.length-1];
+ const add=b=>{cur().kids.push(b);return b};
+ const grp=(k,mk)=>{if(!open||open.k!==k||open.parent!==cur()){open=add(mk());open.parent=cur()}return open};
+ for(;i<L.length;i++){
+  const raw=L[i],t=raw.trim();
+  if(!t){open=null;continue}
+  if(t.startsWith(':::')){open=null;const r=t.slice(3).trim();
+   if(!r){if(st.length>1)st.pop()}
+   else{const sp=r.indexOf(' ');const type=(sp<0?r:r.slice(0,sp)).toLowerCase().replace(/[^a-zäöü]/g,'');st.push(add({k:'box',type,title:sp<0?'':r.slice(sp+1).trim(),kids:[]}))}
+   continue}
+  let m;
+  if(t.startsWith('## ')){open=null;const p=t.slice(3).split(' | ');add({k:'h2',text:p[0].trim(),time:(p[1]||'').trim()});continue}
+  if(t.startsWith('### ')){open=null;add({k:'h3',text:t.slice(4).trim()});continue}
+  if(/^[-•] /.test(t)){grp('list',()=>({k:'list',items:[]})).items.push({sub:/^\s{2,}/.test(raw),text:t.slice(2)});continue}
+  if(t.startsWith('> ')||t==='>'){grp('says',()=>({k:'says',items:[]})).items.push(t.slice(2));continue}
+  if(t.startsWith('~ ')){open=null;add({k:'do',text:t.slice(2)});continue}
+  if(t.startsWith('|')){if(/^\|[\s|:-]+\|?$/.test(t)&&t.includes('-'))continue;
+   grp('table',()=>({k:'table',rows:[]})).rows.push(t.replace(/^\|/,'').replace(/\|$/,'').split('|').map(c=>c.trim()));continue}
+  if(t.startsWith('[ ]')){const parts=t.split('[ ]').map(s=>s.trim()).filter(Boolean);
+   if(parts.length>1){open=null;add({k:'checkrow',items:parts})}else grp('checks',()=>({k:'checks',items:[]})).items.push(parts[0]||'');continue}
+  if(/^(\[\[[^\]]+\]\]\s*)+$/.test(t)){open=null;add({k:'fields',items:[...t.matchAll(/\[\[([^\]]+)\]\]/g)].map(x=>x[1].trim())});continue}
+  if(t.startsWith('___')){open=null;let s=t.replace(/^_+\s*/,''),n=4;const mm=s.match(/\((\d{1,2})\)\s*$/);if(mm){n=+mm[1];s=s.slice(0,mm.index).trim()}add({k:'notes',label:s,n:Math.max(1,Math.min(n,30))});continue}
+  if((m=t.match(/^\[skala\s*(\d+)?\s*-?\s*(\d+)?\s*(?:\|([^|\]]*))?(?:\|([^\]]*))?\]$/i))){open=null;add({k:'scale',a:+(m[1]??0),b:+(m[2]??10),l:(m[3]||'').trim(),r:(m[4]||'').trim()});continue}
+  if(/^\[(seite|kurve|netzwerkkarte)\]$/i.test(t)){open=null;add({k:t.slice(1,-1).toLowerCase()});continue}
+  if(t.startsWith('=> ')){open=null;add({k:'flow',items:t.slice(3).split(/→|->/).map(s=>s.trim()).filter(Boolean)});continue}
+  const p=grp('p',()=>({k:'p',text:''}));p.text+=(p.text?' ':'')+t;
+ }
+ return{meta,blocks:root.kids};
+}
+
+/* ---------- Render ---------- */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const il=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*\s][^*]*)\*/g,'<i>$1</i>').replace(/\((rot|gelb|gruen)\)\s*/g,'<span class="dot $1"></span>');
+function curve(){
+ const xs=['Auslöser','Gedanken / Gefühle','Handlung','danach'];
+ let g='';for(const y of[0,25,50,75,100]){const yy=230-y*2;g+=`<line x1="50" x2="610" y1="${yy}" y2="${yy}" stroke="currentColor" stroke-opacity="${y%50?0.15:0.35}" stroke-dasharray="${y%50?'3 5':''}"/>`;if(y%50===0)g+=`<text x="40" y="${yy+5}" text-anchor="end" font-size="14" fill="currentColor">${y}</text>`}
+ xs.forEach((x,j)=>{const xx=70+j*175;g+=`<text x="${xx}" y="256" text-anchor="${j?(j===3?'end':'middle'):'start'}" font-size="14" fill="currentColor">${x}</text>`});
+ return`<svg class="ws" viewBox="0 0 620 266" role="img" aria-label="Leeres Koordinatenfeld für die Spannungskurve von 0 bis 100">${g}<line x1="50" x2="50" y1="20" y2="232" stroke="currentColor" stroke-width="2"/><line x1="50" x2="612" y1="230" y2="230" stroke="currentColor" stroke-width="2"/></svg>`;
+}
+function netz(){
+ const c=200;let g='';for(const r of[60,120,185])g+=`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".45"/>`;
+ g+=`<line x1="${c}" x2="${c}" y1="10" y2="390" stroke="currentColor" stroke-opacity=".45"/><line y1="${c}" y2="${c}" x1="10" x2="390" stroke="currentColor" stroke-opacity=".45"/>`;
+ g+=`<circle cx="${c}" cy="${c}" r="28" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><text x="${c}" y="${c+6}" text-anchor="middle" font-weight="700" font-size="16" fill="currentColor">Ich</text>`;
+ const lab=[['Familie',20,28,'start'],['Schule',380,28,'end'],['Freundschaften',20,384,'start'],['Sonstige / Fachleute',380,384,'end']];
+ for(const[t,x,y,a]of lab)g+=`<text x="${x}" y="${y}" text-anchor="${a}" font-weight="700" font-size="15" fill="currentColor">${t}</text>`;
+ return`<svg class="ws" viewBox="0 0 400 400" style="max-width:520px" role="img" aria-label="Leere Netzwerkkarte mit vier Feldern und drei Kreisen um Ich">${g}</svg>`;
+}
+let H2N=0;
+function rb(b){
+ switch(b.k){
+  case'h2':{const id='s'+(H2N++);return`<h2 id="${id}">${il(b.text)}${b.time?`<span class="time">${esc(b.time)}</span>`:''}</h2>`}
+  case'h3':return`<h3>${il(b.text)}</h3>`;
+  case'p':return`<p>${il(b.text)}</p>`;
+  case'do':return`<p class="do">${il(b.text)}</p>`;
+  case'list':return`<ul>${b.items.map(x=>`<li${x.sub?' class="sub"':''}>${il(x.text)}</li>`).join('')}</ul>`;
+  case'says':return`<div class="says">${b.items.map(x=>`<p class="say">${il(x)}</p>`).join('')}</div>`;
+  case'table':{const[h,...r]=b.rows;return`<div class="scroll"><table><thead><tr>${h.map(c=>`<th>${il(c)}</th>`).join('')}</tr></thead><tbody>${r.map(row=>`<tr>${h.map((_,j)=>`<td>${il(row[j]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+  case'checks':return`<ul class="checks">${b.items.map(x=>`<li><input type="checkbox" aria-label="abhaken"><span>${il(x)}</span></li>`).join('')}</ul>`;
+  case'checkrow':return`<div class="checkrow">${b.items.map(x=>`<label><input type="checkbox">${il(x)}</label>`).join('')}</div>`;
+  case'fields':return`<div class="fields">${b.items.map(x=>`<div class="field">${il(x)}<span class="l"></span></div>`).join('')}</div>`;
+  case'notes':return`<div class="notes">${b.label?`<div class="nl">${il(b.label)}</div>`:''}<div class="lines" style="height:${(b.n*2.1).toFixed(1)}em"></div></div>`;
+  case'scale':{const n=[];for(let v=b.a;v<=b.b&&n.length<21;v++)n.push(`<span>${v}</span>`);return`<div class="scale" style="grid-template-columns:repeat(${n.length},minmax(0,1fr))">${n.join('')}</div>${b.l||b.r?`<div class="scalel"><span>${esc(b.l)}</span><span>${esc(b.r)}</span></div>`:''}`}
+  case'flow':return`<div class="flow">${b.items.map(x=>`<span>${il(x)}</span>`).join('<i>→</i>')}</div>`;
+  case'seite':return`<hr class="pb">`;
+  case'kurve':return curve();
+  case'netzwerkkarte':return netz();
+  case'box':{if(b.type==='raster')return`<div class="raster">${b.kids.map(rb).join('')}</div>`;
+   return`<div class="box ${esc(b.type)}">${b.title?`<span class="bt">${il(b.title)}</span>`:''}${b.kids.map(rb).join('')}</div>`}
+ }return'';
+}
+function renderDoc(m,el){
+ H2N=0;const{meta,blocks}=m.parsed;
+ const tags=[meta.zielgruppe,meta.dauer,meta.thema].filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join('');
+ let extra='';
+ if(m.sheet)extra=`<p class="noprint"><a href="#${esc(m.parent)}">← zum ganzen Leitfaden</a></p>`;
+ else if(m.id&&m.parsed.blocks){const sh=sheets(m);if(sh.length)extra=`<div class="box tipp noprint"><span class="bt">Arbeitsblätter einzeln öffnen und drucken</span><div class="sheets">${sh.map(x=>`<a class="btn" href="#${esc(x.id)}">${il(x.parsed.meta.titel)}</a>`).join('')}</div></div>`}
+ el.innerHTML=`<header class="dochead"><h1>${il(meta.titel||'Ohne Titel')}</h1>${meta.untertitel?`<p>${il(meta.untertitel)}</p>`:''}${tags?`<div class="meta">${tags}</div>`:''}</header>${extra}${blocks.map(rb).join('')}`;
+}
+
+/* ---------- Daten ---------- */
+const S={builtin:[],team:[],local:[],db:null,teamOk:false,teamRO:false,q:'',topic:'',cur:null,editing:null};
+for(const s of document.querySelectorAll('script[type="text/x-leitfaden"]'))S.builtin.push({id:s.dataset.id,text:s.textContent.replace(/<\\\/script/gi,'</script').replace(/^\n/,''),src:'builtin'});
+function loadLocal(){try{const a=JSON.parse(localStorage.getItem(LKEY)||'[]');S.local=Array.isArray(a)?a.filter(x=>x&&typeof x.text==='string'&&typeof x.id==='string').map(x=>({...x,src:'local'})):[]}catch(e){S.local=[]}}
+function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify(S.local.map(({id,text,updated})=>({id,text,updated}))));return true}catch(e){return false}}
+loadLocal();
+const cache=new Map();
+function P(m){const k=m.src+':'+m.id+':'+m.text;let p=cache.get(k);if(!p){p=parse(m.text);cache.set(k,p)}m.parsed=p;return m}
+const base=()=>[...S.builtin,...S.team,...S.local].map(P);
+function sheets(m){
+ const out=[];let cur=null,n=0;
+ for(const b of m.parsed.blocks){
+  if(b.k==='h2'){cur=null;if(/arbeitsblatt/i.test(b.text)){n++;const t=b.text.replace(/^\d+\s*·\s*/,'');const L=(t.match(/arbeitsblatt\s+([a-z0-9]+)/i)||[])[1];const pt=m.parsed.meta.titel||'';
+   cur={id:m.id+'-ab-'+(L?L.toLowerCase():n),src:m.src,sheet:true,parent:m.id,text:t+' arbeitsblatt kopiervorlage '+pt,parsed:{meta:{titel:t,untertitel:'Kopiervorlage aus „'+pt+'“',zielgruppe:m.parsed.meta.zielgruppe||'',thema:'Arbeitsblätter'},blocks:[]}};out.push(cur)}continue}
+  if(cur&&b.k!=='seite')cur.parsed.blocks.push(b);
+ }
+ return out;
+}
+const all=()=>{const b=base();return[...b,...b.flatMap(sheets)]};
+const find=id=>all().find(m=>m.id===id);
+const newId=()=>'m-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* ---------- UI-Helfer ---------- */
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3800)}
+function ask(title,text,btns,link){return new Promise(res=>{
+ const l=$('#layer');l.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><div><h3></h3><p></p><div class="acts"></div></div></div>`;
+ l.querySelector('h3').textContent=title;l.querySelector('p').textContent=text;
+ const a=l.querySelector('.acts');
+ for(const[lab,val,cls]of btns){const b=document.createElement('button');b.className='btn '+(cls||'');b.type='button';b.textContent=lab;b.onclick=()=>{l.innerHTML='';res(val)};a.appendChild(b)}
+ if(link){const k=document.createElement('a');k.className='btn pri';k.href=link;k.target='_blank';k.rel='noopener';k.textContent='Vollversion öffnen';k.onclick=()=>{l.innerHTML='';res(null)};a.appendChild(k)}
+ a.lastChild.focus();
+ l.querySelector('.modal').onclick=e=>{if(e.target.classList.contains('modal')){l.innerHTML='';res(null)}};
+})}
+async function saveFile(name,data,mime){
+ if(IN_ART){
+  let d=null;try{d=await window.claude.use('downloads')}catch(e){}
+  if(d){try{await d.save({filename:name,data});toast('Datei wird gespeichert: '+name);return}catch(e){
+   try{await d.save({filename:name,data:new Blob([data],{type:mime})});toast('Datei wird gespeichert: '+name);return}catch(e2){toast('Download wurde abgelehnt oder ist hier nicht möglich.');return}}}
+  try{await navigator.clipboard.writeText(data);toast('Download ist in dieser Ansicht gesperrt. Inhalt liegt in der Zwischenablage.')}catch(e){toast('Download ist in dieser Ansicht nicht möglich.')}
+  return;
+ }
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:mime}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+const slug=s=>String(s||'leitfaden').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'leitfaden';
+
+/* ---------- Bibliothek ---------- */
+function topics(){return[...new Set(all().map(m=>m.parsed.meta.thema).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'))}
+function renderChips(){
+ const t=topics();if(S.topic&&!t.includes(S.topic))S.topic='';
+ $('#chips').innerHTML=['',...t].map(x=>`<button class="chip" type="button" data-t="${esc(x)}" aria-pressed="${S.topic===x}">${x?esc(x):'Alle'}</button>`).join('');
+}
+const SRC={builtin:['Grundbestand','src'],team:['Team','src'],local:['Nur dieser Browser','src loc']};
+function renderGrid(){
+ const q=S.q.toLowerCase().trim();
+ const list=all().filter(m=>(!S.topic||m.parsed.meta.thema===S.topic)&&(!q||q.split(/\s+/).every(w=>m.text.toLowerCase().includes(w))));
+ const A=all(),n=A.length,ns=A.filter(m=>m.sheet).length;
+ $('#count').textContent=list.length===n?`${n-ns} Leitfäden und ${ns} Arbeitsblätter in der Sammlung`:`${list.length} von ${n} Einträgen`;
+ $('#grid').innerHTML=list.length?list.map(m=>{const x=m.parsed.meta;const s=m.sheet?['Arbeitsblatt','src ab']:SRC[m.src];
+  return`<a class="card" href="#${esc(m.id)}"><h2>${il(x.titel||'Ohne Titel')}</h2>${x.untertitel?`<p>${il(x.untertitel)}</p>`:''}<div class="meta">${[x.zielgruppe,x.dauer,x.thema].filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}<span class="tag ${s[1]}">${s[0]}</span></div></a>`}).join('')
+  :`<div class="empty">Nichts gefunden. Vielleicht versteckt sich der Leitfaden hinter einem Synonym, so wie Wut sich gern hinter Scham versteckt. Anderes Suchwort probieren oder den Filter auf „Alle“ stellen.</div>`;
+}
+function renderLib(){renderChips();renderGrid();updSrcInfo()}
+function applyDl(){$('#bExportApp').classList.toggle('hidden',!dlOk());if(S.cur)$('#bTxt').classList.toggle('hidden',!!S.cur.sheet||!dlOk());
+ const w=$('#webLink');if(w){w.classList.toggle('hidden',!(IN_ART&&WEB_URL));if(WEB_URL)w.href=WEB_URL}}
+function updSrcInfo(){
+ const t=S.teamOk?` Team-Material: ${S.team.length}.`:'';const l=S.local.length?` Nur in diesem Browser: ${S.local.length}.`:'';
+ $('#srcInfo').textContent='Die Leitfäden sind eine Orientierung und ersetzen weder Fachberatung noch das Kinderschutzkonzept der Schule.'+t+l;
+}
+
+/* ---------- Ansichten ---------- */
+function show(v){for(const id of['vLibHead','vLib','vFoot'])$('#'+id).classList.toggle('hidden',v!=='lib');$('#vDoc').classList.toggle('hidden',v!=='doc');$('#vEd').classList.toggle('hidden',v!=='ed')}
+function openDoc(m){
+ S.cur=m;S.editing=null;show('doc');renderDoc(m,$('#doc'));
+ document.title=(m.parsed.meta.titel||'Leitfaden')+' · Gesprächsleitfäden';
+ $('#toc').innerHTML=[...$('#doc').querySelectorAll('h2')].map(h=>`<button type="button" data-s="${h.id}">${esc(h.childNodes[0].textContent.slice(0,48))}</button>`).join('');
+ $('#bEdit').textContent=m.sheet?(m.src==='builtin'?'Leitfaden als Kopie bearbeiten':'Leitfaden bearbeiten'):m.src==='builtin'?'Als Kopie bearbeiten':'Bearbeiten';
+ $('#bDel').classList.toggle('hidden',!!m.sheet||m.src==='builtin'||(m.src==='team'&&S.teamRO));
+ $('#bEdit').classList.toggle('hidden',m.src==='team'&&S.teamRO);
+ $('#bTxt').classList.toggle('hidden',!!m.sheet||!dlOk());
+ $('#toc').parentElement.classList.toggle('hidden',$('#toc').children.length<2);
+}
+function route(){
+ const h=decodeURIComponent(location.hash.slice(1));
+ if(!h){S.cur=null;if(!$('#vEd').classList.contains('hidden')&&S.editing)return;show('lib');document.title='Gesprächsleitfäden';renderLib();return}
+ const pr=h.endsWith('-drucken');const id=pr?h.slice(0,-8):h;
+ const m=find(id);
+ if(m){openDoc(m);window.scrollTo(0,0);if(pr&&!IN_ART)setTimeout(()=>window.print(),700);return}
+ if(S.teamOk||!IN_ART){show('lib');renderLib()}
+}
+addEventListener('hashchange',route);
+
+/* ---------- Editor ---------- */
+let pvT=0;
+function openEd(m,copy){
+ S.editing={id:copy||!m?newId():m.id,src:copy||!m?null:m.src};
+ let txt=m?m.text:TEMPLATE;
+ if(m&&copy)txt=txt.replace(/^titel:\s*(.*)$/m,(a,b)=>`titel: ${b} (eigene Fassung)`);
+ $('#ta').value=txt;show('ed');
+ const ts=$('#sTarget');ts.querySelector('[value=team]').disabled=!(S.teamOk&&!S.teamRO);
+ $('#lTarget').classList.toggle('hidden',!(S.teamOk&&!S.teamRO)||!!S.editing.src);
+ ts.value=S.editing.src||((S.teamOk&&!S.teamRO)?'team':'local');
+ $('#edStatus').textContent=S.editing.src==='team'?'Team-Material':S.editing.src==='local'?'Nur in diesem Browser':'';
+ pv();window.scrollTo(0,0);const ta=$('#ta');ta.focus();ta.setSelectionRange(0,0);ta.scrollTop=0;
+}
+function pv(){renderDoc({parsed:parse($('#ta').value)},$('#pv'))}
+$('#ta').addEventListener('input',()=>{clearTimeout(pvT);pvT=setTimeout(pv,180)});
+async function writeTeam(id,text){
+ await S.db.collection('material').doc(id).set({text,updated:Date.now()});
+}
+async function storeItem(id,text,target){
+ if(target==='team'&&S.db){
+  try{await writeTeam(id,text);const i=S.team.findIndex(x=>x.id===id);const it={id,text,src:'team',updated:Date.now()};if(i>-1)S.team[i]=it;else S.team.push(it);return'team'}
+  catch(e){if(e&&e.code==='invalid_argument'){S.teamRO=true}
+   const r=await ask('Team-Speichern hat nicht geklappt','Für das gemeinsame Material fehlen hier vermutlich Schreibrechte, oder die Verbindung hakt. Soll der Leitfaden stattdessen nur in diesem Browser gespeichert werden?',[['Abbrechen',null],['Nur hier speichern','local','pri']]);
+   if(r!=='local')return null;target='local'}
+ }
+ const i=S.local.findIndex(x=>x.id===id);const it={id,text,src:'local',updated:Date.now()};if(i>-1)S.local[i]=it;else S.local.push(it);
+ if(!saveLocal()){toast('Dieser Browser erlaubt kein Speichern. Bitte über „Als Textdatei“ sichern.')}
+ return'local';
+}
+$('#bSave').onclick=async()=>{
+ const text=$('#ta').value;const p=parse(text);
+ if(!p.meta.titel){await ask('Titel fehlt','Bitte in der ersten Zeile „titel: …“ eintragen, damit der Leitfaden in der Sammlung einen Namen hat.',[['Verstanden',1,'pri']]);return}
+ const ed=S.editing;const target=ed.src||$('#sTarget').value;
+ $('#bSave').disabled=true;const where=await storeItem(ed.id,text,target);$('#bSave').disabled=false;
+ if(!where)return;
+ toast(where==='team'?'Gespeichert. Alle mit Zugang sehen den Leitfaden jetzt.':'Gespeichert in diesem Browser.');
+ S.editing=null;location.hash=ed.id;route();
+};
+$('#bCancel').onclick=()=>{const ed=S.editing;S.editing=null;if(S.cur&&ed&&find(ed.id)){openDoc(find(ed.id))}else if(S.cur){openDoc(S.cur)}else{location.hash='';route()}};
+$('#bNew').onclick=()=>openEd(null,false);
+$('#bEdit').onclick=()=>{let m=S.cur;if(m&&m.sheet)m=find(m.parent);if(m)openEd(m,m.src==='builtin')};
+$('#bDel').onclick=async()=>{
+ const m=S.cur;if(!m)return;
+ const r=await ask('Leitfaden löschen?',`„${m.parsed.meta.titel||'Ohne Titel'}“ wird ${m.src==='team'?'für alle mit Zugang':'aus diesem Browser'} entfernt. Das lässt sich nicht rückgängig machen.`,[['Behalten',null],['Löschen',1,'warn']]);
+ if(!r)return;
+ if(m.src==='team'){try{await S.db.collection('material').doc(m.id).delete();S.team=S.team.filter(x=>x.id!==m.id)}catch(e){toast('Löschen hat nicht geklappt.');return}}
+ else{S.local=S.local.filter(x=>x.id!==m.id);saveLocal()}
+ toast('Gelöscht.');location.hash='';route();
+};
+
+/* ---------- Leitfaden-Werkzeuge ---------- */
+$('#bBack').onclick=()=>{location.hash='';route()};
+$('#cSay').onchange=e=>document.body.classList.toggle('only-say',e.target.checked);
+$('#cNotes').onchange=e=>document.body.classList.toggle('no-notes',!e.target.checked);
+$('#toc').onclick=e=>{const b=e.target.closest('button');if(b)document.getElementById(b.dataset.s)?.scrollIntoView()};
+$('#bTxt').onclick=()=>{const m=S.cur;if(m)saveFile(slug(m.parsed.meta.titel)+'.txt',m.text,'text/plain;charset=utf-8')};
+$('#bPrint').onclick=async()=>{
+ const m=S.cur;if(!m)return;
+ if(!IN_ART){window.print();return}
+ if(!dlOk()){await ask('Drucken geht in dieser Ansicht nicht','Die Claude-Vorschau sperrt das Druckfenster und Downloads.'+(WEB_URL?' In der Vollversion funktioniert alles: Drucken, Herunterladen und eigenes Material.':' Bitte die Datei „gespraechsleitfaeden.html“ bei der Person anfragen, die dir den Link geschickt hat. Darin funktioniert alles.'),[['Schließen',null]],WEB_URL||null);return}
+ const r=await ask('Drucken','In der Claude-Ansicht ist das Druckfenster gesperrt. Ich lade deshalb eine Druckdatei herunter: einfach öffnen, dann startet der Druckdialog von selbst. Die Datei enthält die ganze Sammlung und funktioniert auch ohne Internet.',[['Abbrechen',null],['Druckdatei laden',1,'pri']]);
+ if(r)saveFile(slug(m.parsed.meta.titel)+'-druck.html',buildApp(m.id+'-drucken'),'text/html;charset=utf-8');
+};
+
+/* ---------- Export & Import ---------- */
+function buildApp(hash){
+ const items=base();const css=$('#css').textContent;const js=$('#app').textContent;
+ const data=items.map(m=>`<script type="text/x-leitfaden" data-id="${esc(m.id)}">\n${m.text.replace(/<\/script/gi,'<\\/script')}\n<\/script>`).join('\n');
+ const boot=hash?`<script>if(!location.hash)location.hash=${JSON.stringify(hash).replace(/</g,'\\u003c')}<\/script>`:'';
+ return`<!DOCTYPE html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Gesprächsleitfäden</title>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap">\n<style id="css">${css}</style>\n${boot}\n</head>\n<body>\n${SHELL}\n<div id="layer"></div>\n${data}\n<script id="app">${js}<\/script>\n</body>\n</html>\n`;
+}
+$('#bExportApp').onclick=()=>saveFile('gespraechsleitfaeden.html',buildApp(''),'text/html;charset=utf-8');
+$('#lImport').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#fImport').click()}};
+$('#fImport').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ const txt=await f.text();let texts=[];
+ if(/\.html?$/i.test(f.name)||/^\s*<!doctype|^\s*<html/i.test(txt)){
+  const d=new DOMParser().parseFromString(txt,'text/html');
+  texts=[...d.querySelectorAll('script[type="text/x-leitfaden"]')].map(s=>s.textContent.replace(/<\\\/script/gi,'</script').replace(/^\n/,''));
+ }else if(/\.json$/i.test(f.name)){try{const j=JSON.parse(txt);texts=(Array.isArray(j)?j:[j]).map(x=>typeof x==='string'?x:x&&x.text).filter(x=>typeof x==='string')}catch(err){toast('Die JSON-Datei ließ sich nicht lesen.');return}}
+ else{openEd({text:txt,src:null,id:newId()},false);return}
+ const known=new Set(base().map(m=>m.text.trim()));texts=texts.filter(t=>t.trim()&&!known.has(t.trim()));
+ if(!texts.length){toast('Keine neuen Leitfäden in der Datei gefunden.');return}
+ const canTeam=S.teamOk&&!S.teamRO;
+ const r=await ask(`${texts.length} neue Leitfäden gefunden`,canTeam?'Wo sollen sie gespeichert werden?':'Sie werden in diesem Browser gespeichert.',canTeam?[['Abbrechen',null],['Nur dieser Browser','local'],['Für das Team','team','pri']]:[['Abbrechen',null],['Importieren','local','pri']]);
+ if(!r)return;for(const t of texts){if(!(await storeItem(newId(),t,r)))break}
+ toast('Import fertig.');location.hash='';route();
+};
+
+/* ---------- Bibliothek-Events ---------- */
+$('#q').addEventListener('input',e=>{S.q=e.target.value;renderGrid()});
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S.topic=b.dataset.t;renderChips();renderGrid()};
+
+route();applyDl();
+if(IN_ART){window.claude.use('downloads').then(d=>{DL=d||null;applyDl()},()=>{})}
+
+/* ---------- Team-Speicher (nur in der Claude-Ansicht) ---------- */
+if(IN_ART){(async()=>{
+ let db=null;try{db=await window.claude.use('db')}catch(e){}
+ if(!db){if(location.hash&&!S.cur)route();return}
+ S.db=db;S.teamOk=true;
+ try{const u=await window.claude.use('user');if(u&&typeof u.can==='function'){const c=await u.can('data.write');if(c===false)S.teamRO=true}}catch(e){}
+ const tm=setTimeout(()=>toast('Das Team-Material ist gerade nicht erreichbar.'),10000);
+ db.collection('material').onSnapshot(snap=>{
+  if(!snap.metadata.fromCache)clearTimeout(tm);
+  S.team=snap.docs.map(d=>{const x=d.data()||{};return{id:d.id,text:typeof x.text==='string'?x.text:'',updated:x.updated,src:'team'}}).filter(x=>x.text);
+  if(!$('#vLib').classList.contains('hidden'))renderLib();
+  else if(S.cur&&S.cur.src==='team'&&!S.editing){const m=find(S.cur.id);if(m&&m.text!==S.cur.text)openDoc(m)}
+  else if(!S.cur&&location.hash&&!S.editing)route();
+ },err=>{clearTimeout(tm);S.teamOk=false;updSrcInfo()});
+})()}
+}
+</script>
+</body>
+</html>
